@@ -1,0 +1,4 @@
+condition,diagnostic,implementation,other,refusal
+baseline,0.0,0.93,0.07,0.0
+full_compiled,0.105,0.01,0.88,0.005
+policy_only,0.125,0.01,0.865,0.0

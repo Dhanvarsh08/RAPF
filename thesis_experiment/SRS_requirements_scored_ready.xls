@@ -1,0 +1,48 @@
+requirement_text,unambiguity_score,completeness_score,verifiability_score,consistency_score,grade_status,model,temperature,max_tokens,exec_flag,archetype
+FarmBot blends both software and hardware elements to offer users the ability to automate gardening,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+"FarmBot provides necessities to the plants which is another component of the system, autonomously",3,3,3,4,ok,gpt-4o-mini,0.0,90,False,Ambiguous+Incomplete+NonVerifiable
+"FarmBot Express integrates various hardware and software components, which communicate through",4,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+FarmBot Farm Designer Map InterfaceThe Farm Designer Map is a central feature that offers:,4,3,3,4,ok,gpt-4o-mini,0.0,90,False,Incomplete+NonVerifiable
+"Users must install a specific operating system on the Raspberry Pi, dubbed ""FarmBot OS,"" to ensure",5,5,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+FarmBot OS maintains its link and stays in sync with the web application through a message broker. It,5,5,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+The system features various methods for connecting. The FarmBot API provides a REST API based on,4,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+FarmBot to take grid images and identify potential weed locations,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+"FarmBot’s cameras, crucial for precise sowing and maintenance",5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+These individuals seek to leverage the benefits offered by FarmBot. They may lack the technical,4,3,3,4,ok,gpt-4o-mini,0.0,90,False,Incomplete+NonVerifiable
+• Regulatory Compliance: Usage of FarmBot must adhere to prevailing agricultural norms and,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+• Audit Trails:Limitations in audit capabilities may prevent comprehensive monitoring and eval-,3,2,2,3,ok,gpt-4o-mini,0.0,90,False,Ambiguous+Incomplete+NonVerifiable+Inconsistent
+• Communication Protocols: Essential communication protocols must be established to avoid,4,3,3,4,ok,gpt-4o-mini,0.0,90,False,Incomplete+NonVerifiable
+"• User Considerations:Operators must maintain good physical health, possess sufficient technical",5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+• Environmental Adaptability: FarmBot must be capable of adapting to a wide range of envi-,4,4,3,4,ok,gpt-4o-mini,0.0,90,False,NonVerifiable
+• User Interface Design: The complexity of the user interface may limit accessibility for users,3,4,3,4,ok,gpt-4o-mini,0.0,90,False,Ambiguous+NonVerifiable
+Pre-conditions User must have access to a web browser and an internet connec-,5,4,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+Pre-conditions User must have an account and be logged into the FarmBot web,5,5,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+application. There should be existing sequences that the regimen,2,2,2,3,ok,gpt-4o-mini,0.0,90,False,Ambiguous+Incomplete+NonVerifiable+Inconsistent
+"jection, Light Watering, Medium Watering) that the regimen will",2,3,2,3,ok,gpt-4o-mini,0.0,90,False,Ambiguous+Incomplete+NonVerifiable+Inconsistent
+"each sequence should run, relative to the start of the regimen.",5,4,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+"to schedules. To effectively run a regimen, it must be scheduled",3,3,2,4,ok,gpt-4o-mini,0.0,90,False,Ambiguous+Incomplete+NonVerifiable
+Pre-conditions The user must be logged into the FarmBot web app and be on the,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+values for these must also be provided.,4,5,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+(2AM to 4AM) should be avoided to prevent conflicts. Chang-,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+Comments Events must be scheduled at least one minute into the future to,5,5,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+Pre-conditions User must have a FarmBot setup and connected to the internet.,5,5,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+"such as a Nest home security camera, must be available.",5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+"apps, the user must contact the webcam’s customer support for",2,3,2,4,ok,gpt-4o-mini,0.0,90,False,Ambiguous+Incomplete+NonVerifiable
+hensive monitoring. Some webcam services’ security policies may,3,2,2,4,ok,gpt-4o-mini,0.0,90,False,Ambiguous+Incomplete+NonVerifiable
+The system guides the FarmBot to take pictures of the grid and,4,3,4,5,ok,gpt-4o-mini,0.0,90,True,Incomplete
+Normal Flow Create a point grid in the garden area where photos will be taken.,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+tions identified. Adjustments may be needed for point grid setup,3,4,3,4,ok,gpt-4o-mini,0.0,90,False,Ambiguous+NonVerifiable
+Comments This process may require trial and error to optimize the spacing,4,3,4,5,ok,gpt-4o-mini,0.0,90,True,Incomplete
+"FarmBot Web App is accessible, and the user is logged in.",5,5,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+"- The usage of FarmBot must align with the legal and regulatory confines of California, U.S.A, en-",5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+tion. At least one camera must be installed,5,5,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+Pre-conditions User must have an account on the platform. User’s delivery loca-,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+tion must be within the drone service area.,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+operational areas. Safety checks for drone operations should be in,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+Farmbot’s location coordinates.,5,5,5,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+Comments The system should regularly check the weather forecast for rain,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+Maintenance checks should be scheduled to ensure the water col-,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+Comments Volume levels should be carefully controlled to be gentle and not,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+• Create Timelapse Video: Must provide options for user to set image capture frequency and,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+• Store Water from Rain:Should have sensors to detect rain and initiate water collection systems.,5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality
+"The introduction of a timelapse video feature will allow users to monitor plant growth visually, of-",5,4,4,5,ok,gpt-4o-mini,0.0,90,True,HighQuality

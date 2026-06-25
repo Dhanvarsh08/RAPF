@@ -1,0 +1,5 @@
+mode,gpt4o_mini_baseline_raw,gpt4o_mini_compiled_constraints,gpt41_baseline_raw,gpt41_compiled_constraints,claude_sonnet46_baseline_raw,claude_sonnet46_compiled_constraints
+C_low,0.682,0.66,0.7,0.676,0.821,0.818
+HQ,0.678,0.666,0.728,0.718,0.818,0.821
+U_low,0.678,0.682,0.697,0.693,0.806,0.801
+V_low,0.675,0.668,0.707,0.707,0.809,0.821

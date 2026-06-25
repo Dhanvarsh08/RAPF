@@ -1,0 +1,201 @@
+source_file,source_idx,requirement_text,unambiguity_score,completeness_score,verifiability_score,consistency_score,exec_flag,archetype
+1999 - tcs.xml,92,"The TCS shall provide the functionality to control, monitor, and display the operation of the Air Data",5,4,4,5,True,HighQuality
+2006 - eirene sys 15.xml,42,All EIRENE mobile equipment shall conform to [EN 60950] (Safety of Information,5,3,5,5,True,Incomplete
+2007-eirene_fun_7-2.xml,122,5.2.2.40 The driver shall then be prompted to select the train staff with which he wishes to,5,4,5,5,True,HighQuality
+2006 - eirene sys 15.xml,344,"In the case of Cab radio, details of the confirmation shall be passed to the train borne",5,4,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,288,"6.2.3.9 When the mobile changes network automatically, a visual and audible indication shall",5,3,5,5,True,Incomplete
+1999 - tcs.xml,303,"The TCS software shall provide the UAV operator with the necessary tools for computer related communications, mission tasking, mission planning, mission execution, data receipt, data processing, and data dissemination.",5,5,4,5,True,HighQuality
+1999 - tcs.xml,241,The TCS shall incorporate an intercom system that provides verbal communicate in the situation where there are multiple operators.,5,4,4,5,True,HighQuality
+1999 - tcs.xml,437,"The Quality Assurance (QA) Program is an integral part of the development process for the TCS , whereby all phases of the development of a system must be inspected and tested, as these phases occur.",5,4,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,538,14.4.5 The link assurance signal shall be deactivated upon receipt of a shunting emergency,5,3,5,5,True,Incomplete
+2006 - eirene sys 15.xml,206,The Operational radio should comply with [EN 50081 part 2] (generic EMC for the,4,3,4,5,True,Incomplete
+0000 - gamma j.xml,49,The system shall adhere to the following hardware requirements:,5,4,4,5,True,HighQuality
+2007-ertms.xml,127,The roll away/reverse movement intervention shall be indicated on the DMI.,5,3,4,5,True,Incomplete
+1998 - themas.xml,71,process shall submit a request to turn that unit on.,5,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,217,5.2.3.46 The result of the tests shall be displayed in a similar format to the self-test when MMI,5,3,5,5,True,Incomplete
+0000 - cctns.xml,95,"Allowing users to see and change profiles: If user-specified profiles are used, users should be able to see, modify and delete that profile on demand.",4,5,3,5,False,NonVerifiable
+2005 - phin.xml,115,"Systems supporting OM should be able to exchange messages for laboratory results with systems supporting surveillance, early event detection (EED), and other preparedness areas.",4,3,3,5,False,Incomplete+NonVerifiable
+1998 - themas.xml,17,definitions shall be derived from the initialization data in the,5,3,4,5,True,Incomplete
+1998 - themas.xml,74,This system event shall consist of a,4,4,4,5,True,HighQuality
+2005 - microcare.xml,8,The VSP Master Information screen should have a provision to enter the payment terms,4,3,3,5,False,Incomplete+NonVerifiable
+2007-eirene_fun_7-2.xml,477,12.3.2 The transfer time for each message segment should be less then 30 seconds for 95% of,4,3,4,5,True,Incomplete
+2008 - keepass.xml,23,The sequence must be prefixed with “Auto-Type” and length of one line.,5,3,4,5,True,Incomplete
+1995 - gemini.xml,144,Safety protection must be applied whenever there is the risk that the actions of the control,5,3,4,5,True,Incomplete
+2006 - eirene sys 15.xml,360,"On entering shunting mode, the terminal shall initially select the common shunting",5,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,159,"5.2.2.73 For voice communications, if the driver picks up the handset, the radio shall allow him",5,4,5,5,True,HighQuality
+0000 - cctns.xml,58,Acceptable opening / download times: Application pages should be designed and implemented so that there are acceptable opening times and download times for the expected range of technical contexts of use (e.g.,4,4,3,5,False,NonVerifiable
+2008 - keepass.xml,12,In order to find something in a group a word must be placed in the find field,4,3,4,5,True,Incomplete
+2006 - eirene sys 15.xml,45,"ENV 50121, prEN 50125]) and should be re-examined for their applicability to the EIRENE",4,3,4,5,True,Incomplete
+2009 - peppol approved.xml,97,The pre-VCD mapping tool (Stage 1) MUST be filled with instances (defined) by every Member State,5,3,5,5,True,Incomplete
+1999 - tcs.xml,371,"The TCS shall provide full complementary control operations from the keyset as well as the X/Y control device (e.g., trackball, mouse, joystick).",5,5,4,5,True,HighQuality
+2003 - qheadache.xml,4,The product must count and display the number of the user' asction.,5,5,4,5,True,HighQuality
+1999 - tcs.xml,78,The TCS shall provide the capability to control the AV flight commands as well as to release the AV to an,5,4,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,42,"2.4.11 In the case of voice calls, it shall be possible for the user who is attempting to forward a",5,4,5,5,True,HighQuality
+2006 - eirene sys 15.xml,181,The General purpose radio shall be suitable for use with a car adapter kit.,5,3,4,5,True,Incomplete
+1999 - tcs.xml,38,The TCS shall have the functionality to transmit UAV mission plans to other TCSs.,5,3,4,5,True,Incomplete
+1995 - gemini.xml,6,In this case a subset of the available functionality must be made available through a standardized interface.,5,3,4,5,True,Incomplete
+1995 - gemini.xml,64,"In general, operational overheads must be kept as low as possible, to maximize",5,3,4,5,True,Incomplete
+2007-ertms.xml,74,Unfitted operation shall be possible if ordered by trackside,5,3,4,5,True,Incomplete
+2007-ertms.xml,161,When the traction unit is stationary the driver shall be required to acknowledge the train trip condition.,5,4,4,5,True,HighQuality
+1995 - gemini.xml,24,as the common layers of software shall cope from the beginning with a,5,4,4,5,True,HighQuality
+2005 - phin.xml,117,Systems supporting OM must exchange messages for investigations and for exposure contacts.,5,3,4,5,True,Incomplete
+2007-ertms.xml,1,ETCS shall provide the driver with information to allow him to drive the train safely.,4,5,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,512,current use of the mobile and shall not overload the network.,5,3,4,2,True,Incomplete+Inconsistent
+2009 - peppol approved.xml,44,VCD solution will be very important and should be done by reprocessing historical tenders in order to,4,4,3,5,False,NonVerifiable
+2006 - eirene sys 15.xml,107,"external means of selecting the appropriate one, the choice may be given by the system",3,4,3,5,False,Ambiguous+NonVerifiable
+2007-eirene_fun_7-2.xml,199,5.2.3.28ii Data entry may be from either system depending on the operating procedures agreed,4,4,4,5,True,HighQuality
+1998 - themas.xml,95,"For each event that is generated, the THEMAS system shall",5,4,4,5,True,HighQuality
+0000 - gamma j.xml,41,The system shall be extremely portable via the usb drive.,5,4,4,5,True,HighQuality
+1999 - tcs.xml,130,The TCS shall be capable of automatically controlling the transmitter and receiver functions of the selected data terminal.,5,3,4,5,True,Incomplete
+1999 - dii.xml,3,The XS function shall provide standard APIs as specified in Appendix C.,5,4,4,5,True,HighQuality
+2007 - get real 0.2.xml,8,>reviewers of this document should review these videos – click link above then,4,3,3,5,False,Incomplete+NonVerifiable
+2006 - eirene sys 15.xml,57,All handheld mobile equipment shall be capable of withstanding the following shocks:,5,3,4,5,True,Incomplete
+2006 - eirene sys 15.xml,262,Access to the GSM-R network should be performed by dialling an EIRENE Network,4,3,3,5,False,Incomplete+NonVerifiable
+1999 - tcs.xml,256,"The TCS shall provide sufficient cues to allow the operator to safely take-off, land and navigate under Instrument Flight Rules.",4,5,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,506,13.4.3 The confirmation message shall commence at the end of the call or if the radio moves,5,3,5,5,True,Incomplete
+2006 - eirene sys 15.xml,92,"Upon registration, the mobile shall be accessible by calling the MSISDN or the Engine",5,3,4,5,True,Incomplete
+1999 - tcs.xml,128,The TCS shall be capable of positioning antennas to maintain LOS as well as SATCOM.,5,3,4,5,True,Incomplete
+2005 - phin.xml,9,Systems supporting OM should provide the ability for computers in disconnected mode to reconnect to a server to share OM data among other computers that operate in disconnected mode.,4,4,3,5,False,NonVerifiable
+1998 - themas.xml,81,shall output the status information of the heating or cooling,5,3,4,5,True,Incomplete
+2007 - get real 0.2.xml,5,Changes to version 2 should include design changes to all existing pages to,4,3,4,5,True,Incomplete
+1999 - tcs.xml,233,[SSS322] This interface shall allow for addition of future AVs and will provide the generic architecture to ensure interoperability.,5,4,5,5,True,HighQuality
+2005 - phin.xml,97,"Reports generated by systems supporting OM should clearly indicate the number of cases, the number of contacts per case, the number of cases with no known epi-link at the time of diagnosis, the laboratory results, and the number of vaccinations and/or treatments administered.",3,3,3,5,False,Ambiguous+Incomplete+NonVerifiable
+2007-ertms.xml,36,The system for Train Data Entry shall provide for the input of other data required by STMs connected to ETCS.,4,5,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,344,shall not be available whilst there are on-going calls involving the Operational radio.,5,3,4,2,True,Incomplete+Inconsistent
+2006 - eirene sys 15.xml,10,Railway mobiles may support a direct communications mode whereby a,4,4,3,5,False,NonVerifiable
+2006 - eirene sys 15.xml,9,This may be supplemented with additional information from external systems to,3,3,3,5,False,Ambiguous+Incomplete+NonVerifiable
+1995 - gemini.xml,22,Security of operation shall be considered and might imply different operation levels and privileges at different sites.,5,3,4,5,True,Incomplete
+1998 - themas.xml,88,Each beep shall have a three -,5,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,224,5.2.4.6 The Cab radio shall be capable of handling contention between calls of differing,5,4,5,5,True,HighQuality
+2007-eirene_fun_7-2.xml,295,6.2.3.14 A standard data interface should be provided to allow a computer to be connected to,4,4,4,5,True,HighQuality
+2006 - eirene sys 15.xml,4,Railway networks may implement a short message service centre to be interfaced to,4,3,3,5,False,Incomplete+NonVerifiable
+1995 - gemini.xml,179,system and since 25% of the beamtime must be made available to independent investigators,5,4,5,5,True,HighQuality
+1999 - tcs.xml,250,The TCS shall provide a CD drive for the retrieval of TCS data.,5,4,4,5,True,HighQuality
+1995 - gemini.xml,71,on page 3- 20) among users and the operational software should indicate clearly,4,4,4,5,True,HighQuality
+2006 - eirene sys 15.xml,382,All direct mode equipment shall provide the facility to broadcast an in-band audio,5,4,4,5,True,HighQuality
+1999 - tcs.xml,19,"Recovery of the TCS HWCIs shall include startup of HWCIs [SSS543], download of software [SSS544],",5,4,5,5,True,HighQuality
+2005 - phin.xml,118,"Systems supporting OM must be able to receive, parse and process messages for countermeasures that have been administered.",5,3,4,5,True,Incomplete
+1995 - gemini.xml,51,individual scientiﬁc instruments) then it must be possible to reconﬁgure the system,5,4,4,5,True,HighQuality
+2007-ertms.xml,5,It shall be possible to implement one or more of the ETCS application levels on a line.,3,4,4,5,False,Ambiguous
+0000 - gamma j.xml,5,Must use a SQL based database.,5,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,280,6.2.3.1 The radio shall have an on/off switch.,5,3,5,5,True,Incomplete
+2009 - peppol approved.xml,11,In order to reach these goals we propose an approach with different stages of maturity that may be,4,3,3,5,False,Incomplete+NonVerifiable
+2007-eirene_fun_7-2.xml,76,(M) 5.2.2iv A Push-To-Talk function shall be provided for use during group calls.,5,3,5,5,True,Incomplete
+2005 - phin.xml,47,"Systems supporting OM must support capturing dynamic, event-specific data that describes contact between two subjects.",5,4,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,152,may be muted for the drivers convenience.,4,3,3,5,False,Incomplete+NonVerifiable
+1998 - themas.xml,109,system shall generate the ASCII report file.,5,5,4,5,True,HighQuality
+2009 - peppol approved.xml,92,may not be provided as especially the criteria of Articles 49 to 50 of the directive are unstructured and,4,3,4,5,True,Incomplete
+1999 - tcs.xml,109,The TCS shall provide the necessary system capabilities required for payload control beyond line of sight via uplink command of two air vehicles of the same type using sequential communication techniques.,5,5,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,342,7.2.2.25 The Operational radio should provide facilities to support shunting mode as described,4,4,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,323,"7.2.2.7 The functional identity of the connected party, if available, shall be displayed to the",5,3,5,5,True,Incomplete
+1998 - themas.xml,64,The THEMAS system shall control each of the heating and cooling,5,4,4,5,True,HighQuality
+1999 - tcs.xml,322,"The I/O channel reserve capability for each processor shall have at least a 50% reserve, addressable and useable, I/O channel capacity over any 10 second period.",5,3,5,5,True,Incomplete
+2009 - peppol approved.xml,42,template for stakeholder management that may provide guidance for this.,4,4,3,5,False,NonVerifiable
+0000 - gamma j.xml,44,The system should be able to run test credit card transactions.,4,4,3,5,False,NonVerifiable
+0000 - cctns.xml,45,"Providing text equivalents for non-text media objects: All non-text media objects, such as graphical images or video, should be provided with alternative equivalent textual descriptions and/or with equivalent text-based functionality.",3,3,3,5,False,Ambiguous+Incomplete+NonVerifiable
+1995 - gemini.xml,23,"This should reduce the amount of speciﬁc software needed for remote operations,",3,4,3,5,False,Ambiguous+NonVerifiable
+2005 - phin.xml,132,Protocols and personnel should be identified to support the set-up and configuration of laptops and other field devices used in OM investigations.,4,4,3,5,False,NonVerifiable
+2006 - eirene sys 15.xml,27,shall not result in sending another SET-PARAMETER message with the attribute “DATT,5,3,4,2,True,Incomplete+Inconsistent
+0000 - cctns.xml,46,"Making navigation self-descriptive: Navigation should be designed to help users understand where they are, where they have been and where they can go next.",4,3,3,5,False,Incomplete+NonVerifiable
+1999 - tcs.xml,296,"The TCS throughput shall not exceed 50% of the throughput capability delivered over any 10 second period [SSS389], and as an objective throughput shall not exceed 25% of throughput capability delivered over any 10 second period.",5,3,5,2,True,Incomplete+Inconsistent
+1999 - tcs.xml,316,The TCS reliability will be considered in every phase of the design and development process and shall achieve a system reliability (Mean Time Between Failures MTBF) equal to or greater than that which is specified in the Predator and Outrider ORDs.,5,4,4,5,True,HighQuality
+1999 - tcs.xml,206,"The TCS shall provide the necessary hardware and software functionality to allow the TCS to integrate with AMPS.[SSS563] The interface requirements and specifications will be defined in the TCS to AMPS IDD, TCS 235.",5,5,5,5,True,HighQuality
+2009 - peppol approved.xml,114,The use of context-specific formats that include multi-lingual versions of attestations should ensure,4,3,3,5,False,Incomplete+NonVerifiable
+2007-eirene_fun_7-2.xml,419,It shall be possible to activate or,4,3,4,5,True,Incomplete
+2005 - phin.xml,136,"Security and Availability requirements that span PHIN functional areas should be reviewed in “PHIN Preparedness Cross Functional Components Requirements”, available at www.cdc.gov/phin.",4,3,3,5,False,Incomplete+NonVerifiable
+1998 - themas.xml,37,"Then , it shall check all the",5,3,4,5,True,Incomplete
+1999 - tcs.xml,388,"The TCS HCI shall provide the capability to display operator definable “Lock Out” zones around waypoints, Launch and Recovery Point (LRP), as well as any selected point on the AV flight path.",5,5,4,5,True,HighQuality
+2007 - get real 0.2.xml,10,Pointers should lead to student sections of these organizations.,4,3,3,5,False,Incomplete+NonVerifiable
+2003 - qheadache.xml,7,system must provide an 800x600 screen resolution.,5,5,5,5,True,HighQuality
+2006 - eirene sys 15.xml,212,"a joiner or a re-joiner speaking for the first time5) shall indicate his wish, for example",5,3,5,5,True,Incomplete
+2006 - eirene sys 15.xml,299,Deregistration of a functional number shall not be carried out until registration of the,5,3,4,2,True,Incomplete+Inconsistent
+1999 - tcs.xml,180,TCS shall be capable of executing payload maintenance software and displaying appropriate status results.,4,4,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,195,5.2.3.26 It shall be possible for the driver to register and deregister a train number in the,5,4,5,5,True,HighQuality
+2006 - eirene sys 15.xml,91,If registration is not successful an audible and visual indication shall be provided.,5,3,4,5,True,Incomplete
+1999 - dii.xml,1,The XS shall deliver inter-related components as shown,5,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,301,6.3.7 The General purpose radio should be suitable for use with a car adapter kit.,4,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,504,13.3.1 Authorised EIRENE mobiles shall be able to receive a Railway emergency call at any,5,3,5,5,True,Incomplete
+2006 - eirene sys 15.xml,318,Further information on cell dependent routing for location dependent addressing may,4,3,3,5,False,Incomplete+NonVerifiable
+2007-eirene_fun_7-2.xml,240,5.4.3 All call related functions shall be possible with the handset on or off the hook.,5,3,5,5,True,Incomplete
+2007-ertms.xml,108,The condition for this change shall be defined for each target as infrastructure data.,5,3,4,5,True,Incomplete
+2009 - peppol approved.xml,98,implementation of other services mentioned in stages 3 and 4 so the key concepts of Stage 2 MUST,5,3,5,5,True,Incomplete
+1995 - gemini.xml,30,"perform automatic sequences, interaction shall be allowed at the desired",5,3,4,5,True,Incomplete
+1999 - tcs.xml,37,The TCS shall have the functionality to receive and process UAV mission plans from other TCSs.,5,3,4,5,True,Incomplete
+1999 - tcs.xml,414,Exceptions shall be considered on a case by case basis.,5,3,4,5,True,Incomplete
+2006 - eirene sys 15.xml,141,Measures should be taken to reduce the risk of theft of radio equipment.,4,3,3,5,False,Incomplete+NonVerifiable
+1998 - themas.xml,44,This module shall process both types of data.,4,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,36,2.4.5 The network shall provide a mechanism whereby calls may be assigned one of a,4,4,4,5,True,HighQuality
+2009 - peppol approved.xml,212,may enforce change to them.,4,3,3,5,False,Incomplete+NonVerifiable
+2007-eirene_fun_7-2.xml,4,1.4.2.3 Other applications for which EIRENE will provide the bearer service may include:,4,4,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,387,These may be physically separate or co-,3,3,3,5,False,Ambiguous+Incomplete+NonVerifiable
+2009 - peppol approved.xml,168,Every party participating MUST be uniquely identifiable,5,3,4,5,True,Incomplete
+1999 - tcs.xml,158,The TCS shall support a target location function where the operator can request the current ground location,5,5,4,5,True,HighQuality
+1999 - tcs.xml,219,The TCS shall provide the necessary hardware and software functionality to allow the TCS to integrate with ETRAC.,5,5,4,5,True,HighQuality
+2007-ertms.xml,59,In Partial Supervision the train shall be supervised according to train speed and distance data available.,5,4,4,5,True,HighQuality
+1995 - gemini.xml,94,Off-line pixel processing for full data reduction should also exist at the Gemini 8m Telescopes,4,3,4,5,True,Incomplete
+0000 - cctns.xml,113,The system should be developed on Open Standards,4,4,3,5,False,NonVerifiable
+2007-eirene_fun_7-2.xml,94,5.2.2.14 The call shall be connected to the loudspeaker until the driver picks up the handset.,5,3,5,5,True,Incomplete
+2006 - eirene sys 15.xml,139,The aerial and any other equipment mounted external to the train shall function,5,4,4,5,True,HighQuality
+2006 - eirene sys 15.xml,189,"Upon receipt of the call establishment request, the radio shall retrieve the stored",5,4,4,5,True,HighQuality
+2007-ertms.xml,197,"If there are failures of the trainborne equipment which compromise the safety of train supervision, the ETCS trainborne equipment shall immediately command the brake and bring the train to a stop.",4,4,4,5,True,HighQuality
+1995 - gemini.xml,58,may be logged at quite high rates for short periods (i.e.,4,3,3,5,False,Incomplete+NonVerifiable
+2007-eirene_fun_7-2.xml,88,5.2.2.9 It shall be possible for a driver to initiate and participate in group voice calls between,5,3,5,5,True,Incomplete
+1995 - gemini.xml,180,must respond to.,5,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,78,5.2.2iv A Push-To-Talk function shall be provided for use during group calls.,5,3,5,5,True,Incomplete
+2006 - eirene sys 15.xml,339,congestion the call set up shall be delayed by a random offset.,5,3,4,5,True,Incomplete
+1999 - tcs.xml,17,"Initialization of the TCS HWCIs shall include startup of HWCIs [SSS542], download of software",5,4,5,5,True,HighQuality
+2006 - eirene sys 15.xml,208,"To terminate a VGCS/VBS call by DTMF signalling, the 3-digit sequence “***” shall be",5,3,5,5,True,Incomplete
+2007-eirene_fun_7-2.xml,200,5.2.3.29 The driver shall be warned (by audible and visual indications) if a train with the same,5,4,5,5,True,HighQuality
+2006 - eirene sys 15.xml,261,"Where access to public networks is allowed, this shall be performed by using an",5,3,4,5,True,Incomplete
+2009 - peppol approved.xml,176,This may include for example to submit a VCD via the PEPPOL,3,3,3,5,False,Ambiguous+Incomplete+NonVerifiable
+2007-ertms.xml,4,The following definitions shall apply for the ETCS application levels:,4,4,4,5,True,HighQuality
+2007-ertms.xml,142,The override control shall be protected against inadvertent operation.,5,3,4,5,True,Incomplete
+0000 - gamma j.xml,66,Sales Person must be able to access the weborder system via a web browser with HTTPS.,5,4,4,5,True,HighQuality
+2005 - phin.xml,103,Systems supporting OM must be able to aggregate data.,5,3,4,5,True,Incomplete
+1999 - tcs.xml,74,The TCS shall be capable of being interoperable with Predator and Outrider UAVs across the 5 levels of,5,3,5,5,True,Incomplete
+1995 - gemini.xml,45,The notiﬁcation must also be capable of being electronically,5,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,345,"7.2.2.28 If shunting mode is implemented, the link assurance tone shall be provided via the",5,3,5,5,True,Incomplete
+2008 - keepass.xml,5,Folder selected must be of type the database can read and that is “name”.kdb,5,3,4,5,True,Incomplete
+0000 - gamma j.xml,46,The system should be able to create test environment of weborder system.,4,5,3,5,False,NonVerifiable
+2005 - phin.xml,94,Systems supporting OM should allow for analytical searches based upon multiple criteria.,4,4,3,5,False,NonVerifiable
+2007-eirene_fun_7-2.xml,426,Yes* indicates that the call shall be allowed at least for users,5,3,4,5,True,Incomplete
+2009 - peppol approved.xml,141,Additional requirements for cross-border data exchange MUST be analysed and considered.,5,3,4,5,True,Incomplete
+2010-blitdraft.xml,53,The system must exhibit each of the help pages using the same color scheme and,5,4,4,5,True,HighQuality
+2005 - phin.xml,37,There must be a means to update the case diagnosis either manually or automatically if the case definition changes during an event.,5,4,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,243,5.4.7 The emergency call button shall be red and shall be protected against accidental use.,5,3,5,5,True,Incomplete
+2007-eirene_fun_7-2.xml,10,2.2.6 Such emergency calls include 112 calls and may not be used for railway emergencies.,4,3,4,5,True,Incomplete
+1998 - themas.xml,38,This process shall first determine a known state of all the,4,3,4,5,True,Incomplete
+2009 - peppol approved.xml,106,business document instances should be carry metadata about classification schemes they use.”,4,3,3,5,False,Incomplete+NonVerifiable
+2010-blitdraft.xml,7,The system shall display an error message if the new user is not active in the Active,5,5,4,5,True,HighQuality
+2005 - phin.xml,51,"Follow-up data may be received from take response exams of persons who received a countermeasure that requires such an exam (i.e., smallpox vaccination).",4,3,3,5,False,Incomplete+NonVerifiable
+1999 - tcs.xml,275,"Links that provide communications between the TCS and other systems shall be secured in a manner appropriate for the sensitivities of the material passed through such links, in accordance with DoD Directive C-5200.5, “Communication Security (COMSEC)” dated 21 April 1990.",4,4,3,5,False,NonVerifiable
+2009 - peppol approved.xml,33,economic operator data must initially be provided by an economic operator (e.g.,5,4,4,5,True,HighQuality
+2007-ertms.xml,150,It shall be possible to command a conditional emergency stop.,4,3,4,5,True,Incomplete
+0000 - cctns.xml,98,The planned downtime for the System must not exceed <xx> hours per <rolling three month period>.,5,4,4,2,True,Inconsistent
+2006 - eirene sys 15.xml,100,The sequence of actions required for a mobile originated call to another user shall be as,5,4,4,5,True,HighQuality
+2006 - eirene sys 15.xml,190,"Once an appropriate number has been obtained, the radio shall initiate a call to this",4,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,221,5.2.4.4 The Cab radio may be required to set up calls from a number of different sources.,4,4,4,5,True,HighQuality
+1995 - gemini.xml,108,"be based on standards which allow migration on different media, should they become required",4,4,3,5,False,NonVerifiable
+1999 - tcs.xml,162,The TCS shall have the functionality necessary to manage all aspects of C4I system interfaces to include,5,4,5,5,True,HighQuality
+2007-eirene_fun_7-2.xml,465,11.4.2 The functions to which calls shall be routed based upon the location of the mobile shall,5,3,5,5,True,Incomplete
+2007-eirene_fun_7-2.xml,84,"5.2.2.6 The functional identity of the connected party, if available, shall be displayed to the",5,3,5,5,True,Incomplete
+2007-eirene_fun_7-2.xml,313,6.4.3.4 An audible indication should be provided to the user if the network service is no,4,4,4,5,True,HighQuality
+2006 - eirene sys 15.xml,48,EIRENE mobile equipment shall be capable of being stored (ie without being,5,3,4,5,True,Incomplete
+2007-eirene_fun_7-2.xml,369,7.3.5 Controls shall be designed such that they are suitable for use by people wearing,5,3,5,5,True,Incomplete
+2007-ertms.xml,154,It shall be possible to prevent a train from entering a route for which it does not meet the required criteria.,4,5,4,5,True,HighQuality
+2007-ertms.xml,38,The entry of driver identification and the selection of the language shall be possible.,5,3,4,5,True,Incomplete
+2006 - eirene sys 15.xml,72,shall include the following tests as defined in the [IEC 68] series: (M),5,3,5,5,True,Incomplete
+2005 - phin.xml,137,"These requirements should be reviewed in “PHIN Preparedness Cross Functional Components Requirements”, available at www.cdc.gov/phin.",3,3,3,5,False,Ambiguous+Incomplete+NonVerifiable
+1999 - tcs.xml,278,The TCS shall be approved for operation at the same level as the systems with which it interfaces.,5,3,4,5,True,Incomplete
+1995 - gemini.xml,8,It should be the goal of this interface that it be a,3,3,3,5,False,Ambiguous+Incomplete+NonVerifiable
+2009 - peppol approved.xml,145,This may include on a national level the definition of trust with regard to roles and,3,3,3,5,False,Ambiguous+Incomplete+NonVerifiable
+1999 - tcs.xml,243,The TCS shall allow the Operator(s) to fully control the VCR via the TCS Display input device(s).,5,5,4,5,True,HighQuality
+2007-eirene_fun_7-2.xml,48,2.5.1 The EIRENE network shall also provide support for the following railway specific,5,4,5,5,True,HighQuality
+1999 - tcs.xml,326,The selection of operating system and programming language for use in the TCS shall be made according to standards for development of an open architecture.,5,4,4,5,True,HighQuality
+1999 - tcs.xml,208,"The TCS shall provide the necessary hardware and software functionality to allow the TCS to integrate with TAMPS.[SSS565] The interface requirements and specifications will be defined in the TCS to TAMPS IDD, TCS 219",5,5,5,5,True,HighQuality
+1999 - tcs.xml,376,The TCS shall provide for multi-level information display tailoring by the operator.,5,5,4,5,True,HighQuality
+1998 - themas.xml,110,reports shall consist of the following statistics:,5,3,4,5,True,Incomplete
+2009 - peppol approved.xml,198,Every partner of this work package should therefore fill the pre-VCD mapping tool with,4,3,3,5,False,Incomplete+NonVerifiable
+1999 - tcs.xml,7,"The states of operation of the TCS shall include Startup, Operation, and Shutdown.",5,3,4,5,True,Incomplete
+2007-ertms.xml,129,When using more than one traction unit this function shall be disabled in all but the leading traction unit.,5,3,4,5,True,Incomplete
+1999 - dii.xml,7,Training requirements shall be determined by the developers of the,5,3,4,5,True,Incomplete

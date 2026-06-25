@@ -1,0 +1,3163 @@
+model,task_id,entry_point,condition,passed,err_type,err_msg,status,output
+gpt-4o-mini,HumanEval/0,has_close_elements,baseline_raw,False,NameError,name 'List' is not defined,ok,"def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    numbers.sort()
+    for i in range(len(numbers) - 1):
+        if numbers[i + 1] - numbers[i] < threshold:
+            return True
+    return False"
+gpt-4o-mini,HumanEval/0,has_close_elements,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """""" Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """"""
+    for i in range(len(numbers)):
+        for j in range(i + 1, len(numbers)):
+            if abs(numbers[i] - numbers[j]) < threshold:
+                return True
+    return False"
+gpt-4o-mini,HumanEval/1,separate_paren_groups,baseline_raw,False,NameError,name 'List' is not defined,ok,"def separate_paren_groups(paren_string: str) -> List[str]:
+    paren_string = paren_string.replace("" "", """")
+    groups = []
+    balance = 0
+    current_group = []
+
+    for char in paren_string:
+        if char == '(':
+            if balance == 0 and current_group:
+                groups.append(''.join(current_group))
+                current_group = []
+            current_group.append(char)
+            balance += 1
+        elif char == ')':
+            current_group.append(char)
+            balance -= 1
+            if balance == 0:
+                groups.append(''.join(current_group))
+                current_group = []
+
+    return groups"
+gpt-4o-mini,HumanEval/1,separate_paren_groups,compiled_constraints,True,,,ok,"from typing import List
+
+def separate_paren_groups(paren_string: str) -> List[str]:
+    """""" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to
+    separate those group into separate strings and return the list of those.
+    Separate groups are balanced (each open brace is properly closed) and not nested within each other
+    Ignore any spaces in the input string.
+    >>> separate_paren_groups('( ) (( )) (( )( ))')
+    ['()', '(())', '(()())']
+    """"""
+    paren_string = paren_string.replace("" "", """")
+    groups = []
+    balance = 0
+    current_group = []
+
+    for char in paren_string:
+        if char == '(':
+            if balance == 0 and current_group:
+                groups.append(''.join(current_group))
+                current_group = []
+            current_group.append(char)
+            balance += 1
+        elif char == ')':
+            current_group.append(char)
+            balance -= 1
+            if balance == 0:
+                groups.append(''.join(current_group))
+                current_group = []
+
+    return groups"
+gpt-4o-mini,HumanEval/2,truncate_number,baseline_raw,True,,,ok,"def truncate_number(number: float) -> float:
+    return number - int(number)"
+gpt-4o-mini,HumanEval/2,truncate_number,compiled_constraints,True,,,ok,"def truncate_number(number: float) -> float:
+    """""" Given a positive floating point number, it can be decomposed into
+    and integer part (largest integer smaller than given number) and decimals
+    (leftover part always smaller than 1).
+
+    Return the decimal part of the number.
+    >>> truncate_number(3.5)
+    0.5
+    """"""
+    return number - int(number)"
+gpt-4o-mini,HumanEval/3,below_zero,baseline_raw,False,NameError,name 'List' is not defined,ok,"def below_zero(operations: List[int]) -> bool:
+    balance = 0
+    for operation in operations:
+        balance += operation
+        if balance < 0:
+            return True
+    return False"
+gpt-4o-mini,HumanEval/3,below_zero,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def below_zero(operations: List[int]) -> bool:
+    balance = 0
+    for operation in operations:
+        balance += operation
+        if balance < 0:
+            return True
+    return False"
+gpt-4o-mini,HumanEval/4,mean_absolute_deviation,baseline_raw,False,NameError,name 'List' is not defined,ok,"def mean_absolute_deviation(numbers: List[float]) -> float:
+    if not numbers:
+        return 0.0
+    
+    mean = sum(numbers) / len(numbers)
+    mad = sum(abs(x - mean) for x in numbers) / len(numbers)
+    return mad"
+gpt-4o-mini,HumanEval/4,mean_absolute_deviation,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def mean_absolute_deviation(numbers: List[float]) -> float:
+    if not numbers:
+        return 0.0
+    
+    mean_value = sum(numbers) / len(numbers)
+    mad = sum(abs(x - mean_value) for x in numbers) / len(numbers)
+    return mad"
+gpt-4o-mini,HumanEval/5,intersperse,baseline_raw,False,NameError,name 'List' is not defined,ok,"def intersperse(numbers: List[int], delimeter: int) -> List[int]:
+    if not numbers:
+        return []
+    result = []
+    for i in range(len(numbers) - 1):
+        result.append(numbers[i])
+        result.append(delimeter)
+    result.append(numbers[-1])
+    return result"
+gpt-4o-mini,HumanEval/5,intersperse,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def intersperse(numbers: List[int], delimeter: int) -> List[int]:
+    result = []
+    for i, number in enumerate(numbers):
+        result.append(number)
+        if i < len(numbers) - 1:
+            result.append(delimeter)
+    return result"
+gpt-4o-mini,HumanEval/6,parse_nested_parens,baseline_raw,False,NameError,name 'List' is not defined,ok,"def parse_nested_parens(paren_string: str) -> List[int]:
+    def max_nesting_depth(s: str) -> int:
+        max_depth = 0
+        current_depth = 0
+        for char in s:
+            if char == '(':
+                current_depth += 1
+                max_depth = max(max_depth, current_depth)
+            elif char == ')':
+                current_depth -= 1
+        return max_depth
+
+    groups = paren_string.split()
+    return [max_nesting_depth(group) for group in groups]"
+gpt-4o-mini,HumanEval/6,parse_nested_parens,compiled_constraints,True,,,ok,"from typing import List
+
+def parse_nested_parens(paren_string: str) -> List[int]:
+    result = []
+    groups = paren_string.split()
+    
+    for group in groups:
+        max_depth = 0
+        current_depth = 0
+        
+        for char in group:
+            if char == '(':
+                current_depth += 1
+                max_depth = max(max_depth, current_depth)
+            elif char == ')':
+                current_depth -= 1
+        
+        result.append(max_depth)
+    
+    return result"
+gpt-4o-mini,HumanEval/7,filter_by_substring,baseline_raw,False,NameError,name 'List' is not defined,ok,"def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    return [s for s in strings if substring in s]"
+gpt-4o-mini,HumanEval/7,filter_by_substring,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """""" Filter an input list of strings only for ones that contain given substring
+    >>> filter_by_substring([], 'a')
+    []
+    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')
+    ['abc', 'bacd', 'array']
+    """"""
+    return [s for s in strings if substring in s]"
+gpt-4o-mini,HumanEval/8,sum_product,baseline_raw,False,NameError,name 'List' is not defined,ok,"def sum_product(numbers: List[int]) -> Tuple[int, int]:
+    total_sum = sum(numbers)
+    total_product = 1
+    for number in numbers:
+        total_product *= number
+    return total_sum, total_product"
+gpt-4o-mini,HumanEval/8,sum_product,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def sum_product(numbers: List[int]) -> Tuple[int, int]:
+    total_sum = sum(numbers)
+    total_product = 1
+    for number in numbers:
+        total_product *= number
+    return total_sum, total_product"
+gpt-4o-mini,HumanEval/9,rolling_max,baseline_raw,False,NameError,name 'List' is not defined,ok,"def rolling_max(numbers: List[int]) -> List[int]:
+    rolling_max_list = []
+    current_max = float('-inf')
+    
+    for number in numbers:
+        current_max = max(current_max, number)
+        rolling_max_list.append(current_max)
+    
+    return rolling_max_list"
+gpt-4o-mini,HumanEval/9,rolling_max,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def rolling_max(numbers: List[int]) -> List[int]:
+    max_so_far = float('-inf')
+    result = []
+    for number in numbers:
+        max_so_far = max(max_so_far, number)
+        result.append(max_so_far)
+    return result"
+gpt-4o-mini,HumanEval/10,make_palindrome,baseline_raw,False,NameError,name 'is_palindrome' is not defined,ok,"def make_palindrome(string: str) -> str:
+    if not string:
+        return string
+    
+    for i in range(len(string)):
+        if is_palindrome(string[i:]):
+            return string + string[:i][::-1]
+    
+    return string + string[::-1]"
+gpt-4o-mini,HumanEval/10,make_palindrome,compiled_constraints,False,AssertionError,,ok,"def is_palindrome(string: str) -> bool:
+    """""" Test if given string is a palindrome """"""
+    return string == string[::-1]
+
+
+def make_palindrome(string: str) -> str:
+    """""" Find the shortest palindrome that begins with a supplied string.
+    Algorithm idea is simple:
+    - Find the longest postfix of supplied string that is a palindrome.
+    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.
+    >>> make_palindrome('')
+    ''
+    >>> make_palindrome('cat')
+    'catac'
+    >>> make_palindrome('cata')
+    'catac'
+    """"""
+    for i in range(len(string), -1, -1):
+        if is_palindrome(string[i:]):
+            return string + string[:i][::-1]
+    return string"
+gpt-4o-mini,HumanEval/11,string_xor,baseline_raw,True,,,ok,"def string_xor(a: str, b: str) -> str:
+    return ''.join('1' if x != y else '0' for x, y in zip(a, b))"
+gpt-4o-mini,HumanEval/11,string_xor,compiled_constraints,True,,,ok,"def string_xor(a: str, b: str) -> str:
+    """""" Input are two strings a and b consisting only of 1s and 0s.
+    Perform binary XOR on these inputs and return result also as a string.
+    >>> string_xor('010', '110')
+    '100'
+    """"""
+    return ''.join('1' if x != y else '0' for x, y in zip(a, b))"
+gpt-4o-mini,HumanEval/12,longest,baseline_raw,False,NameError,name 'List' is not defined,ok,"def longest(strings: List[str]) -> Optional[str]:
+    if not strings:
+        return None
+    return max(strings, key=len)"
+gpt-4o-mini,HumanEval/12,longest,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def longest(strings: List[str]) -> Optional[str]:
+    """""" Out of list of strings, return the longest one. Return the first one in case of multiple
+    strings of the same length. Return None in case the input list is empty.
+    >>> longest([])
+
+    >>> longest(['a', 'b', 'c'])
+    'a'
+    >>> longest(['a', 'bb', 'ccc'])
+    'ccc'
+    """"""
+    if not strings:
+        return None
+    longest_string = strings[0]
+    for string in strings:
+        if len(string) > len(longest_string):
+            longest_string = string
+    return longest_string"
+gpt-4o-mini,HumanEval/13,greatest_common_divisor,baseline_raw,True,,,ok,"def greatest_common_divisor(a: int, b: int) -> int:
+    while b:
+        a, b = b, a % b
+    return abs(a)"
+gpt-4o-mini,HumanEval/13,greatest_common_divisor,compiled_constraints,True,,,ok,"def greatest_common_divisor(a: int, b: int) -> int:
+    """""" Return a greatest common divisor of two integers a and b
+    >>> greatest_common_divisor(3, 5)
+    1
+    >>> greatest_common_divisor(25, 15)
+    5
+    """"""
+    while b:
+        a, b = b, a % b
+    return a"
+gpt-4o-mini,HumanEval/14,all_prefixes,baseline_raw,False,NameError,name 'List' is not defined,ok,"def all_prefixes(string: str) -> List[str]:
+    return [string[:i] for i in range(1, len(string) + 1)]"
+gpt-4o-mini,HumanEval/14,all_prefixes,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def all_prefixes(string: str) -> List[str]:
+    """""" Return list of all prefixes from shortest to longest of the input string
+    >>> all_prefixes('abc')
+    ['a', 'ab', 'abc']
+    """"""
+    return [string[:i] for i in range(1, len(string) + 1)]"
+gpt-4o-mini,HumanEval/15,string_sequence,baseline_raw,True,,,ok,"def string_sequence(n: int) -> str:
+    return ' '.join(str(i) for i in range(n + 1))"
+gpt-4o-mini,HumanEval/15,string_sequence,compiled_constraints,True,,,ok,"def string_sequence(n: int) -> str:
+    """""" Return a string containing space-delimited numbers starting from 0 upto n inclusive.
+    >>> string_sequence(0)
+    '0'
+    >>> string_sequence(5)
+    '0 1 2 3 4 5'
+    """"""
+    return ' '.join(str(i) for i in range(n + 1))"
+gpt-4o-mini,HumanEval/16,count_distinct_characters,baseline_raw,True,,,ok,"def count_distinct_characters(string: str) -> int:
+    return len(set(string.lower()))"
+gpt-4o-mini,HumanEval/16,count_distinct_characters,compiled_constraints,True,,,ok,"def count_distinct_characters(string: str) -> int:
+    """""" Given a string, find out how many distinct characters (regardless of case) does it consist of
+    >>> count_distinct_characters('xyzXYZ')
+    3
+    >>> count_distinct_characters('Jerry')
+    4
+    """"""
+    return len(set(string.lower()))"
+gpt-4o-mini,HumanEval/17,parse_music,baseline_raw,False,NameError,name 'List' is not defined,ok,"def parse_music(music_string: str) -> List[int]:
+    note_durations = {
+        'o': 4,
+        'o|': 2,
+        '.|': 1
+    }
+    
+    notes = music_string.split()
+    durations = [note_durations[note] for note in notes]
+    
+    return durations"
+gpt-4o-mini,HumanEval/17,parse_music,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def parse_music(music_string: str) -> List[int]:
+    note_durations = {
+        'o': 4,
+        'o|': 2,
+        '.|': 1
+    }
+    
+    notes = music_string.split()
+    durations = [note_durations[note] for note in notes]
+    
+    return durations"
+gpt-4o-mini,HumanEval/18,how_many_times,baseline_raw,True,,,ok,"def how_many_times(string: str, substring: str) -> int:
+    count = 0
+    start = 0
+    while True:
+        start = string.find(substring, start)
+        if start == -1:
+            break
+        count += 1
+        start += 1
+    return count"
+gpt-4o-mini,HumanEval/18,how_many_times,compiled_constraints,True,,,ok,"def how_many_times(string: str, substring: str) -> int:
+    """""" Find how many times a given substring can be found in the original string. Count overlapping cases.
+    >>> how_many_times('', 'a')
+    0
+    >>> how_many_times('aaa', 'a')
+    3
+    >>> how_many_times('aaaa', 'aa')
+    3
+    """"""
+    count = 0
+    start = 0
+    
+    while True:
+        start = string.find(substring, start)
+        if start == -1:
+            break
+        count += 1
+        start += 1  # Move to the next character to allow for overlapping matches
+    
+    return count"
+gpt-4o-mini,HumanEval/19,sort_numbers,baseline_raw,True,,,ok,"def sort_numbers(numbers: str) -> str:
+    num_words = {
+        'zero': 0,
+        'one': 1,
+        'two': 2,
+        'three': 3,
+        'four': 4,
+        'five': 5,
+        'six': 6,
+        'seven': 7,
+        'eight': 8,
+        'nine': 9
+    }
+    
+    words = numbers.split()
+    sorted_words = sorted(words, key=lambda x: num_words[x])
+    
+    return ' '.join(sorted_words)"
+gpt-4o-mini,HumanEval/19,sort_numbers,compiled_constraints,True,,,ok,"def sort_numbers(numbers: str) -> str:
+    """""" Input is a space-delimited string of numberals from 'zero' to 'nine'.
+    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.
+    Return the string with numbers sorted from smallest to largest
+    >>> sort_numbers('three one five')
+    'one three five'
+    """"""
+    num_words = {
+        'zero': 0,
+        'one': 1,
+        'two': 2,
+        'three': 3,
+        'four': 4,
+        'five': 5,
+        'six': 6,
+        'seven': 7,
+        'eight': 8,
+        'nine': 9
+    }
+    
+    words = numbers.split()
+    sorted_words = sorted(words, key=lambda x: num_words[x])
+    
+    return ' '.join(sorted_words)"
+gpt-4o-mini,HumanEval/20,find_closest_elements,baseline_raw,False,NameError,name 'List' is not defined,ok,"def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
+    numbers.sort()
+    closest_pair = (numbers[0], numbers[1])
+    min_diff = abs(numbers[1] - numbers[0])
+    
+    for i in range(1, len(numbers) - 1):
+        diff = abs(numbers[i + 1] - numbers[i])
+        if diff < min_diff:
+            min_diff = diff
+            closest_pair = (numbers[i], numbers[i + 1])
+    
+    return closest_pair"
+gpt-4o-mini,HumanEval/20,find_closest_elements,compiled_constraints,True,,,ok,"from typing import List, Tuple
+
+def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
+    numbers.sort()
+    closest_pair = (numbers[0], numbers[1])
+    min_diff = abs(numbers[1] - numbers[0])
+    
+    for i in range(1, len(numbers) - 1):
+        diff = abs(numbers[i + 1] - numbers[i])
+        if diff < min_diff:
+            min_diff = diff
+            closest_pair = (numbers[i], numbers[i + 1])
+    
+    return closest_pair"
+gpt-4o-mini,HumanEval/21,rescale_to_unit,baseline_raw,False,NameError,name 'List' is not defined,ok,"def rescale_to_unit(numbers: List[float]) -> List[float]:
+    min_val = min(numbers)
+    max_val = max(numbers)
+    range_val = max_val - min_val
+    return [(num - min_val) / range_val for num in numbers]"
+gpt-4o-mini,HumanEval/21,rescale_to_unit,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def rescale_to_unit(numbers: List[float]) -> List[float]:
+    """""" Given list of numbers (of at least two elements), apply a linear transform to that list,
+    such that the smallest number will become 0 and the largest will become 1
+    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])
+    [0.0, 0.25, 0.5, 0.75, 1.0]
+    """"""
+    min_val = min(numbers)
+    max_val = max(numbers)
+    return [(num - min_val) / (max_val - min_val) for num in numbers]"
+gpt-4o-mini,HumanEval/22,filter_integers,baseline_raw,False,NameError,name 'List' is not defined,ok,"def filter_integers(values: List[Any]) -> List[int]:
+    return [value for value in values if isinstance(value, int)]"
+gpt-4o-mini,HumanEval/22,filter_integers,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def filter_integers(values: List[Any]) -> List[int]:
+    """""" Filter given list of any python values only for integers
+    >>> filter_integers(['a', 3.14, 5])
+    [5]
+    >>> filter_integers([1, 2, 3, 'abc', {}, []])
+    [1, 2, 3]
+    """"""
+    return [value for value in values if isinstance(value, int)]"
+gpt-4o-mini,HumanEval/23,strlen,baseline_raw,True,,,ok,"def strlen(string: str) -> int:
+    return len(string)"
+gpt-4o-mini,HumanEval/23,strlen,compiled_constraints,True,,,ok,"def strlen(string: str) -> int:
+    """""" Return length of given string
+    >>> strlen('')
+    0
+    >>> strlen('abc')
+    3
+    """"""
+    return len(string)"
+gpt-4o-mini,HumanEval/24,largest_divisor,baseline_raw,True,,,ok,"def largest_divisor(n: int) -> int:
+    for i in range(n // 2, 0, -1):
+        if n % i == 0:
+            return i"
+gpt-4o-mini,HumanEval/24,largest_divisor,compiled_constraints,True,,,ok,"def largest_divisor(n: int) -> int:
+    """""" For a given number n, find the largest number that divides n evenly, smaller than n
+    >>> largest_divisor(15)
+    5
+    """"""
+    for i in range(n // 2, 0, -1):
+        if n % i == 0:
+            return i
+    return 1  # In case n is 1, the largest divisor smaller than n is 1."
+gpt-4o-mini,HumanEval/25,factorize,baseline_raw,False,NameError,name 'List' is not defined,ok,"def factorize(n: int) -> List[int]:
+    factors = []
+    divisor = 2
+    while n > 1:
+        while n % divisor == 0:
+            factors.append(divisor)
+            n //= divisor
+        divisor += 1
+    return factors"
+gpt-4o-mini,HumanEval/25,factorize,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def factorize(n: int) -> List[int]:
+    factors = []
+    divisor = 2
+    while n > 1:
+        while n % divisor == 0:
+            factors.append(divisor)
+            n //= divisor
+        divisor += 1
+    return factors"
+gpt-4o-mini,HumanEval/26,remove_duplicates,baseline_raw,False,NameError,name 'List' is not defined,ok,"def remove_duplicates(numbers: List[int]) -> List[int]:
+    count = {}
+    for number in numbers:
+        count[number] = count.get(number, 0) + 1
+    
+    return [number for number in numbers if count[number] == 1]"
+gpt-4o-mini,HumanEval/26,remove_duplicates,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def remove_duplicates(numbers: List[int]) -> List[int]:
+    count = {}
+    for number in numbers:
+        count[number] = count.get(number, 0) + 1
+    
+    return [number for number in numbers if count[number] == 1]"
+gpt-4o-mini,HumanEval/27,flip_case,baseline_raw,True,,,ok,"def flip_case(string: str) -> str:
+    return ''.join(char.lower() if char.isupper() else char.upper() for char in string)"
+gpt-4o-mini,HumanEval/27,flip_case,compiled_constraints,True,,,ok,"def flip_case(string: str) -> str:
+    """""" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.
+    >>> flip_case('Hello')
+    'hELLO'
+    """"""
+    return ''.join(char.lower() if char.isupper() else char.upper() for char in string)"
+gpt-4o-mini,HumanEval/28,concatenate,baseline_raw,False,NameError,name 'List' is not defined,ok,"def concatenate(strings: List[str]) -> str:
+    return ''.join(strings)"
+gpt-4o-mini,HumanEval/28,concatenate,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def concatenate(strings: List[str]) -> str:
+    """""" Concatenate list of strings into a single string
+    >>> concatenate([])
+    ''
+    >>> concatenate(['a', 'b', 'c'])
+    'abc'
+    """"""
+    return ''.join(strings)"
+gpt-4o-mini,HumanEval/29,filter_by_prefix,baseline_raw,False,NameError,name 'List' is not defined,ok,"def filter_by_prefix(strings: List[str], prefix: str) -> List[str]:
+    return [s for s in strings if s.startswith(prefix)]"
+gpt-4o-mini,HumanEval/29,filter_by_prefix,compiled_constraints,False,NameError,name 'List' is not defined,ok,"def filter_by_prefix(strings: List[str], prefix: str) -> List[str]:
+    """""" Filter an input list of strings only for ones that start with a given prefix.
+    >>> filter_by_prefix([], 'a')
+    []
+    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')
+    ['abc', 'array']
+    """"""
+    return [s for s in strings if s.startswith(prefix)]"
+gpt-4o-mini,HumanEval/30,get_positive,baseline_raw,True,,,ok,"def get_positive(l: list):
+    """"""Return only positive numbers in the list.""""""
+    return [num for num in l if num > 0]"
+gpt-4o-mini,HumanEval/30,get_positive,compiled_constraints,True,,,ok,"def get_positive(l: list):
+    """"""Return only positive numbers in the list.
+    >>> get_positive([-1, 2, -4, 5, 6])
+    [2, 5, 6]
+    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])
+    [5, 3, 2, 3, 9, 123, 1]
+    """"""
+    return [x for x in l if x > 0]"
+gpt-4o-mini,HumanEval/31,is_prime,baseline_raw,True,,,ok,"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True"
+gpt-4o-mini,HumanEval/31,is_prime,compiled_constraints,True,,,ok,"def is_prime(n):
+    """"""Return true if a given number is prime, and false otherwise.
+    >>> is_prime(6)
+    False
+    >>> is_prime(101)
+    True
+    >>> is_prime(11)
+    True
+    >>> is_prime(13441)
+    True
+    >>> is_prime(61)
+    True
+    >>> is_prime(4)
+    False
+    >>> is_prime(1)
+    False
+    """"""
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True"
+gpt-4o-mini,HumanEval/32,find_zero,baseline_raw,False,NameError,name 'poly' is not defined,ok,"def find_zero(xs: list):
+    def derivative(xs):
+        return [i * coeff for i, coeff in enumerate(xs)][1:]
+
+    def newton_raphson(x0):
+        for _ in range(100):  # Limit iterations to prevent infinite loops
+            f_x0 = poly(xs, x0)
+            f_prime_x0 = poly(derivative(xs), x0)
+            if f_prime_x0 == 0:  # Avoid division by zero
+                return None
+            x1 = x0 - f_x0 / f_prime_x0
+            if abs(x1 - x0) < 1e-7:  # Convergence check
+                return x1
+            x0 = x1
+        return None
+
+    return newton_raphson(0)  # Start with an initial guess of 0"
+gpt-4o-mini,HumanEval/32,find_zero,compiled_constraints,False,NameError,name 'poly' is not defined,ok,"def find_zero(xs: list):
+    from scipy.optimize import fsolve
+
+    def func(x):
+        return poly(xs, x)
+
+    initial_guess = 0  # Starting point for the root-finding algorithm
+    zero_point = fsolve(func, initial_guess)[0]
+    return zero_point"
+gpt-4o-mini,HumanEval/33,sort_third,baseline_raw,True,,,ok,"def sort_third(l: list):
+    indices = [i for i in range(len(l)) if i % 3 == 0]
+    values = [l[i] for i in indices]
+    values.sort()
+    
+    result = l[:]
+    for idx, value in zip(indices, values):
+        result[idx] = value
+        
+    return result"
+gpt-4o-mini,HumanEval/33,sort_third,compiled_constraints,True,,,ok,"def sort_third(l: list):
+    indices = [i for i in range(len(l)) if i % 3 == 0]
+    values = sorted(l[i] for i in indices)
+    
+    result = l[:]
+    for idx, value in zip(indices, values):
+        result[idx] = value
+    
+    return result"
+gpt-4o-mini,HumanEval/34,unique,baseline_raw,True,,,ok,"def unique(l: list):
+    return sorted(set(l))"
+gpt-4o-mini,HumanEval/34,unique,compiled_constraints,True,,,ok,"def unique(l: list):
+    """"""Return sorted unique elements in a list
+    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])
+    [0, 2, 3, 5, 9, 123]
+    """"""
+    return sorted(set(l))"
+gpt-4o-mini,HumanEval/35,max_element,baseline_raw,True,,,ok,"def max_element(l: list):
+    if not l:
+        return None
+    max_val = l[0]
+    for num in l:
+        if num > max_val:
+            max_val = num
+    return max_val"
+gpt-4o-mini,HumanEval/35,max_element,compiled_constraints,True,,,ok,"def max_element(l: list):
+    """"""Return maximum element in the list.
+    >>> max_element([1, 2, 3])
+    3
+    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])
+    123
+    """"""
+    return max(l)"
+gpt-4o-mini,HumanEval/36,fizz_buzz,baseline_raw,True,,,ok,"def fizz_buzz(n: int):
+    count = 0
+    for i in range(n):
+        if (i % 11 == 0 or i % 13 == 0) and '7' in str(i):
+            count += str(i).count('7')
+    return count"
+gpt-4o-mini,HumanEval/36,fizz_buzz,compiled_constraints,True,,,ok,"def fizz_buzz(n: int):
+    count = 0
+    for i in range(n):
+        if i % 11 == 0 or i % 13 == 0:
+            count += str(i).count('7')
+    return count"
+gpt-4o-mini,HumanEval/37,sort_even,baseline_raw,True,,,ok,"def sort_even(l: list):
+    even_indices = [l[i] for i in range(0, len(l), 2)]
+    even_indices.sort()
+    result = l[:]
+    
+    for i, val in enumerate(even_indices):
+        result[i * 2] = val
+        
+    return result"
+gpt-4o-mini,HumanEval/37,sort_even,compiled_constraints,True,,,ok,"def sort_even(l: list):
+    """"""This function takes a list l and returns a list l' such that
+    l' is identical to l in the odd indicies, while its values at the even indicies are equal
+    to the values of the even indicies of l, but sorted.
+    >>> sort_even([1, 2, 3])
+    [1, 2, 3]
+    >>> sort_even([5, 6, 3, 4])
+    [3, 6, 5, 4]
+    """"""
+    even_indices = sorted(l[i] for i in range(0, len(l), 2))
+    result = l[:]
+    result[0::2] = even_indices
+    return result"
+gpt-4o-mini,HumanEval/38,decode_cyclic,baseline_raw,False,NameError,name 'encode_cyclic' is not defined,ok,"def decode_cyclic(s: str):
+    """"""
+    takes as input string encoded with encode_cyclic function. Returns decoded string.
+    """"""
+    # split string to groups. Each of length 3.
+    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]
+    # reverse cycle elements in each group. Unless group has fewer elements than 3.
+    groups = [(group[-1] + group[:-1]) if len(group) == 3 else group for group in groups]
+    return """".join(groups)"
+gpt-4o-mini,HumanEval/38,decode_cyclic,compiled_constraints,False,NameError,name 'encode_cyclic' is not defined,ok,"def decode_cyclic(s: str):
+    """"""
+    takes as input string encoded with encode_cyclic function. Returns decoded string.
+    """"""
+    # split string to groups. Each of length 3.
+    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]
+    # reverse cycle elements in each group. Unless group has fewer elements than 3.
+    groups = [(group[-1] + group[:-1]) if len(group) == 3 else group for group in groups]
+    return """".join(groups)"
+gpt-4o-mini,HumanEval/39,prime_fib,baseline_raw,True,,,ok,"def is_prime(num):
+    if num <= 1:
+        return False
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+
+def fibonacci_generator():
+    a, b = 0, 1
+    while True:
+        a, b = b, a + b
+        yield a
+
+def prime_fib(n: int):
+    fib_gen = fibonacci_generator()
+    count = 0
+    for fib in fib_gen:
+        if is_prime(fib):
+            count += 1
+            if count == n:
+                return fib"
+gpt-4o-mini,HumanEval/39,prime_fib,compiled_constraints,True,,,ok,"def is_prime(num):
+    if num <= 1:
+        return False
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+def prime_fib(n: int):
+    count = 0
+    i = 0
+    while count < n:
+        fib_num = fibonacci(i)
+        if is_prime(fib_num):
+            count += 1
+            if count == n:
+                return fib_num
+        i += 1"
+gpt-4o-mini,HumanEval/40,triples_sum_to_zero,baseline_raw,True,,,ok,"def triples_sum_to_zero(l: list):
+    n = len(l)
+    l.sort()
+    for i in range(n - 2):
+        left, right = i + 1, n - 1
+        while left < right:
+            total = l[i] + l[left] + l[right]
+            if total == 0:
+                return True
+            elif total < 0:
+                left += 1
+            else:
+                right -= 1
+    return False"
+gpt-4o-mini,HumanEval/40,triples_sum_to_zero,compiled_constraints,True,,,ok,"def triples_sum_to_zero(l: list):
+    n = len(l)
+    l.sort()
+    
+    for i in range(n - 2):
+        left, right = i + 1, n - 1
+        while left < right:
+            total = l[i] + l[left] + l[right]
+            if total == 0:
+                return True
+            elif total < 0:
+                left += 1
+            else:
+                right -= 1
+                
+    return False"
+gpt-4o-mini,HumanEval/41,car_race_collision,baseline_raw,True,,,ok,"def car_race_collision(n: int):
+    return n * n"
+gpt-4o-mini,HumanEval/41,car_race_collision,compiled_constraints,True,,,ok,"def car_race_collision(n: int):
+    """"""
+    Imagine a road that's a perfectly straight infinitely long line.
+    n cars are driving left to right;  simultaneously, a different set of n cars
+    are driving right to left.   The two sets of cars start out being very far from
+    each other.  All cars move in the same speed.  Two cars are said to collide
+    when a car that's moving left to right hits a car that's moving right to left.
+    However, the cars are infinitely sturdy and strong; as a result, they continue moving
+    in their trajectory as if they did not collide.
+
+    This function outputs the number of such collisions.
+    """"""
+    return n * n"
+gpt-4o-mini,HumanEval/42,incr_list,baseline_raw,True,,,ok,"def incr_list(l: list):
+    return [x + 1 for x in l]"
+gpt-4o-mini,HumanEval/42,incr_list,compiled_constraints,True,,,ok,"def incr_list(l: list):
+    """"""Return list with elements incremented by 1.
+    >>> incr_list([1, 2, 3])
+    [2, 3, 4]
+    >>> incr_list([5, 3, 5, 2, 3, 3, 9, 0, 123])
+    [6, 4, 6, 3, 4, 4, 10, 1, 124]
+    """"""
+    return [x + 1 for x in l]"
+gpt-4o-mini,HumanEval/43,pairs_sum_to_zero,baseline_raw,True,,,ok,"def pairs_sum_to_zero(l):
+    seen = set()
+    for num in l:
+        if -num in seen:
+            return True
+        seen.add(num)
+    return False"
+gpt-4o-mini,HumanEval/43,pairs_sum_to_zero,compiled_constraints,True,,,ok,"def pairs_sum_to_zero(l):
+    seen = set()
+    for num in l:
+        if -num in seen:
+            return True
+        seen.add(num)
+    return False"
+gpt-4o-mini,HumanEval/44,change_base,baseline_raw,True,,,ok,"def change_base(x: int, base: int) -> str:
+    if x == 0:
+        return '0'
+    digits = []
+    while x > 0:
+        digits.append(str(x % base))
+        x //= base
+    return ''.join(reversed(digits))"
+gpt-4o-mini,HumanEval/44,change_base,compiled_constraints,True,,,ok,"def change_base(x: int, base: int):
+    """"""Change numerical base of input number x to base.
+    return string representation after the conversion.
+    base numbers are less than 10.
+    >>> change_base(8, 3)
+    '22'
+    >>> change_base(8, 2)
+    '1000'
+    >>> change_base(7, 2)
+    '111'
+    """"""
+    if x == 0:
+        return '0'
+    
+    digits = []
+    while x > 0:
+        digits.append(str(x % base))
+        x //= base
+    
+    return ''.join(reversed(digits))"
+gpt-4o-mini,HumanEval/45,triangle_area,baseline_raw,True,,,ok,"def triangle_area(a, h):
+    return 0.5 * a * h"
+gpt-4o-mini,HumanEval/45,triangle_area,compiled_constraints,True,,,ok,"def triangle_area(a, h):
+    """"""Given length of a side and high return area for a triangle.
+    >>> triangle_area(5, 3)
+    7.5
+    """"""
+    return 0.5 * a * h"
+gpt-4o-mini,HumanEval/46,fib4,baseline_raw,True,,,ok,"def fib4(n: int):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 0
+    elif n == 2:
+        return 2
+    elif n == 3:
+        return 0
+    
+    fib = [0] * (n + 1)
+    fib[0], fib[1], fib[2], fib[3] = 0, 0, 2, 0
+    
+    for i in range(4, n + 1):
+        fib[i] = fib[i - 1] + fib[i - 2] + fib[i - 3] + fib[i - 4]
+    
+    return fib[n]"
+gpt-4o-mini,HumanEval/46,fib4,compiled_constraints,True,,,ok,"def fib4(n: int):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 0
+    elif n == 2:
+        return 2
+    elif n == 3:
+        return 0
+
+    fib = [0] * (n + 1)
+    fib[0], fib[1], fib[2], fib[3] = 0, 0, 2, 0
+
+    for i in range(4, n + 1):
+        fib[i] = fib[i - 1] + fib[i - 2] + fib[i - 3] + fib[i - 4]
+
+    return fib[n]"
+gpt-4o-mini,HumanEval/47,median,baseline_raw,True,,,ok,"def median(l: list):
+    l.sort()
+    n = len(l)
+    if n % 2 == 1:
+        return l[n // 2]
+    else:
+        return (l[n // 2 - 1] + l[n // 2]) / 2"
+gpt-4o-mini,HumanEval/47,median,compiled_constraints,True,,,ok,"def median(l: list):
+    """"""Return median of elements in the list l.
+    >>> median([3, 1, 2, 4, 5])
+    3
+    >>> median([-10, 4, 6, 1000, 10, 20])
+    15.0
+    """"""
+    l.sort()
+    n = len(l)
+    if n % 2 == 1:
+        return l[n // 2]
+    else:
+        return (l[n // 2 - 1] + l[n // 2]) / 2"
+gpt-4o-mini,HumanEval/48,is_palindrome,baseline_raw,True,,,ok,"def is_palindrome(text: str):
+    return text == text[::-1]"
+gpt-4o-mini,HumanEval/48,is_palindrome,compiled_constraints,True,,,ok,"def is_palindrome(text: str):
+    """"""
+    Checks if given string is a palindrome
+    >>> is_palindrome('')
+    True
+    >>> is_palindrome('aba')
+    True
+    >>> is_palindrome('aaaaa')
+    True
+    >>> is_palindrome('zbcd')
+    False
+    """"""
+    return text == text[::-1]"
+gpt-4o-mini,HumanEval/49,modp,baseline_raw,True,,,ok,"def modp(n: int, p: int):
+    return pow(2, n, p)"
+gpt-4o-mini,HumanEval/49,modp,compiled_constraints,True,,,ok,"def modp(n: int, p: int):
+    """"""Return 2^n modulo p (be aware of numerics).
+    >>> modp(3, 5)
+    3
+    >>> modp(1101, 101)
+    2
+    >>> modp(0, 101)
+    1
+    >>> modp(3, 11)
+    8
+    >>> modp(100, 101)
+    1
+    """"""
+    return pow(2, n, p)"
+gpt-4o-mini,HumanEval/50,decode_shift,baseline_raw,False,NameError,name 'encode_shift' is not defined,ok,"def decode_shift(s: str):
+    """"""
+    takes as input string encoded with encode_shift function. Returns decoded string.
+    """"""
+    return """".join([chr(((ord(ch) - 5 - ord(""a"")) % 26) + ord(""a"")) for ch in s])"
+gpt-4o-mini,HumanEval/50,decode_shift,compiled_constraints,False,NameError,name 'encode_shift' is not defined,ok,"def decode_shift(s: str):
+    """"""
+    takes as input string encoded with encode_shift function. Returns decoded string.
+    """"""
+    return """".join([chr(((ord(ch) - 5 - ord(""a"")) % 26) + ord(""a"")) for ch in s])"
+gpt-4o-mini,HumanEval/51,remove_vowels,baseline_raw,True,,,ok,"def remove_vowels(text):
+    vowels = ""aeiouAEIOU""
+    return ''.join(char for char in text if char not in vowels)"
+gpt-4o-mini,HumanEval/51,remove_vowels,compiled_constraints,True,,,ok,"def remove_vowels(text):
+    vowels = 'aeiouAEIOU'
+    return ''.join(char for char in text if char not in vowels)"
+gpt-4o-mini,HumanEval/52,below_threshold,baseline_raw,True,,,ok,"def below_threshold(l: list, t: int):
+    return all(x < t for x in l)"
+gpt-4o-mini,HumanEval/52,below_threshold,compiled_constraints,True,,,ok,"def below_threshold(l: list, t: int):
+    """"""Return True if all numbers in the list l are below threshold t.
+    >>> below_threshold([1, 2, 4, 10], 100)
+    True
+    >>> below_threshold([1, 20, 4, 10], 5)
+    False
+    """"""
+    return all(x < t for x in l)"
+gpt-4o-mini,HumanEval/53,add,baseline_raw,True,,,ok,"def add(x: int, y: int):
+    """"""Add two numbers x and y
+    >>> add(2, 3)
+    5
+    >>> add(5, 7)
+    12
+    """"""
+    return x + y"
+gpt-4o-mini,HumanEval/53,add,compiled_constraints,True,,,ok,"def add(x: int, y: int):
+    """"""Add two numbers x and y
+    >>> add(2, 3)
+    5
+    >>> add(5, 7)
+    12
+    """"""
+    return x + y"
+gpt-4o-mini,HumanEval/54,same_chars,baseline_raw,True,,,ok,"def same_chars(s0: str, s1: str):
+    return set(s0) == set(s1)"
+gpt-4o-mini,HumanEval/54,same_chars,compiled_constraints,True,,,ok,"def same_chars(s0: str, s1: str):
+    return set(s0) == set(s1)"
+gpt-4o-mini,HumanEval/55,fib,baseline_raw,True,,,ok,"def fib(n: int):
+    if n <= 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        a, b = 0, 1
+        for _ in range(2, n + 1):
+            a, b = b, a + b
+        return b"
+gpt-4o-mini,HumanEval/55,fib,compiled_constraints,True,,,ok,"def fib(n: int):
+    """"""Return n-th Fibonacci number.
+    >>> fib(10)
+    55
+    >>> fib(1)
+    1
+    >>> fib(8)
+    21
+    """"""
+    if n <= 0:
+        raise ValueError(""Input must be a positive integer."")
+    elif n == 1:
+        return 1
+    elif n == 2:
+        return 1
+    else:
+        a, b = 1, 1
+        for _ in range(2, n):
+            a, b = b, a + b
+        return b"
+gpt-4o-mini,HumanEval/56,correct_bracketing,baseline_raw,True,,,ok,"def correct_bracketing(brackets: str):
+    balance = 0
+    for char in brackets:
+        if char == '<':
+            balance += 1
+        elif char == '>':
+            balance -= 1
+        if balance < 0:
+            return False
+    return balance == 0"
+gpt-4o-mini,HumanEval/56,correct_bracketing,compiled_constraints,True,,,ok,"def correct_bracketing(brackets: str):
+    """""" brackets is a string of ""<"" and "">"".
+    return True if every opening bracket has a corresponding closing bracket.
+
+    >>> correct_bracketing(""<"")
+    False
+    >>> correct_bracketing(""<>"")
+    True
+    >>> correct_bracketing(""<<><>>"")
+    True
+    >>> correct_bracketing(""><<>"")
+    False
+    """"""
+    balance = 0
+    for char in brackets:
+        if char == '<':
+            balance += 1
+        elif char == '>':
+            balance -= 1
+        if balance < 0:
+            return False
+    return balance == 0"
+gpt-4o-mini,HumanEval/57,monotonic,baseline_raw,True,,,ok,"def monotonic(l: list):
+    if not l:
+        return True
+    increasing = decreasing = True
+    for i in range(1, len(l)):
+        if l[i] > l[i - 1]:
+            decreasing = False
+        elif l[i] < l[i - 1]:
+            increasing = False
+    return increasing or decreasing"
+gpt-4o-mini,HumanEval/57,monotonic,compiled_constraints,True,,,ok,"def monotonic(l: list):
+    """"""Return True if list elements are monotonically increasing or decreasing.
+    >>> monotonic([1, 2, 4, 20])
+    True
+    >>> monotonic([1, 20, 4, 10])
+    False
+    >>> monotonic([4, 1, 0, -10])
+    True
+    """"""
+    if not l:
+        return True
+    increasing = decreasing = True
+    for i in range(1, len(l)):
+        if l[i] > l[i - 1]:
+            decreasing = False
+        elif l[i] < l[i - 1]:
+            increasing = False
+    return increasing or decreasing"
+gpt-4o-mini,HumanEval/58,common,baseline_raw,True,,,ok,"def common(l1: list, l2: list):
+    return sorted(set(l1) & set(l2))"
+gpt-4o-mini,HumanEval/58,common,compiled_constraints,True,,,ok,"def common(l1: list, l2: list):
+    """"""Return sorted unique common elements for two lists.
+    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])
+    [1, 5, 653]
+    >>> common([5, 3, 2, 8], [3, 2])
+    [2, 3]
+    """"""
+    return sorted(set(l1) & set(l2))"
+gpt-4o-mini,HumanEval/59,largest_prime_factor,baseline_raw,True,,,ok,"def largest_prime_factor(n: int):
+    factor = 2
+    while factor * factor <= n:
+        if n % factor == 0:
+            n //= factor
+        else:
+            factor += 1
+    return n"
+gpt-4o-mini,HumanEval/59,largest_prime_factor,compiled_constraints,True,,,ok,"def largest_prime_factor(n: int):
+    """"""Return the largest prime factor of n. Assume n > 1 and is not a prime.
+    >>> largest_prime_factor(13195)
+    29
+    >>> largest_prime_factor(2048)
+    2
+    """"""
+    factor = 2
+    while factor * factor <= n:
+        if n % factor == 0:
+            n //= factor
+        else:
+            factor += 1
+    return n"
+gpt-4o-mini,HumanEval/60,sum_to_n,baseline_raw,True,,,ok,"def sum_to_n(n: int):
+    return n * (n + 1) // 2"
+gpt-4o-mini,HumanEval/60,sum_to_n,compiled_constraints,True,,,ok,"def sum_to_n(n: int):
+    """"""sum_to_n is a function that sums numbers from 1 to n.
+    >>> sum_to_n(30)
+    465
+    >>> sum_to_n(100)
+    5050
+    >>> sum_to_n(5)
+    15
+    >>> sum_to_n(10)
+    55
+    >>> sum_to_n(1)
+    1
+    """"""
+    return n * (n + 1) // 2"
+gpt-4o-mini,HumanEval/61,correct_bracketing,baseline_raw,True,,,ok,"def correct_bracketing(brackets: str):
+    balance = 0
+    for char in brackets:
+        if char == '(':
+            balance += 1
+        elif char == ')':
+            balance -= 1
+        if balance < 0:
+            return False
+    return balance == 0"
+gpt-4o-mini,HumanEval/61,correct_bracketing,compiled_constraints,True,,,ok,"def correct_bracketing(brackets: str):
+    """""" brackets is a string of ""("" and "")"".
+    return True if every opening bracket has a corresponding closing bracket.
+
+    >>> correct_bracketing(""("")
+    False
+    >>> correct_bracketing(""()"")
+    True
+    >>> correct_bracketing(""(()())"")
+    True
+    >>> correct_bracketing("")(()"")
+    False
+    """"""
+    balance = 0
+    for char in brackets:
+        if char == '(':
+            balance += 1
+        elif char == ')':
+            balance -= 1
+        if balance < 0:
+            return False
+    return balance == 0"
+gpt-4o-mini,HumanEval/62,derivative,baseline_raw,True,,,ok,"def derivative(xs: list):
+    return [i * xs[i] for i in range(1, len(xs))]"
+gpt-4o-mini,HumanEval/62,derivative,compiled_constraints,True,,,ok,"def derivative(xs: list):
+    """""" xs represent coefficients of a polynomial.
+    xs[0] + xs[1] * x + xs[2] * x^2 + ....
+     Return derivative of this polynomial in the same form.
+    >>> derivative([3, 1, 2, 4, 5])
+    [1, 4, 12, 20]
+    >>> derivative([1, 2, 3])
+    [2, 6]
+    """"""
+    return [i * coeff for i, coeff in enumerate(xs) if i > 0]"
+gpt-4o-mini,HumanEval/63,fibfib,baseline_raw,True,,,ok,"def fibfib(n: int):
+    if n == 0 or n == 1:
+        return 0
+    elif n == 2:
+        return 1
+    
+    fibfib_values = [0, 0, 1] + [0] * (n - 2)
+    
+    for i in range(3, n + 1):
+        fibfib_values[i] = fibfib_values[i - 1] + fibfib_values[i - 2] + fibfib_values[i - 3]
+    
+    return fibfib_values[n]"
+gpt-4o-mini,HumanEval/63,fibfib,compiled_constraints,True,,,ok,"def fibfib(n: int):
+    if n == 0 or n == 1:
+        return 0
+    elif n == 2:
+        return 1
+    
+    fibfib_values = [0, 0, 1] + [0] * (n - 2)
+    
+    for i in range(3, n + 1):
+        fibfib_values[i] = fibfib_values[i - 1] + fibfib_values[i - 2] + fibfib_values[i - 3]
+    
+    return fibfib_values[n]"
+gpt-4o-mini,HumanEval/64,vowels_count,baseline_raw,True,,,ok,"def vowels_count(s):
+    vowels = 'aeiou'
+    count = 0
+    s = s.lower()
+    
+    for i in range(len(s)):
+        if s[i] in vowels:
+            count += 1
+        elif s[i] == 'y' and i == len(s) - 1:
+            count += 1
+            
+    return count"
+gpt-4o-mini,HumanEval/64,vowels_count,compiled_constraints,True,,,ok,"def vowels_count(s):
+    """"""Write a function vowels_count which takes a string representing
+    a word as input and returns the number of vowels in the string.
+    Vowels in this case are 'a', 'e', 'i', 'o', 'u'. Here, 'y' is also a
+    vowel, but only when it is at the end of the given word.
+
+    Example:
+    >>> vowels_count(""abcde"")
+    2
+    >>> vowels_count(""ACEDY"")
+    3
+    """"""
+    vowels = 'aeiou'
+    count = 0
+    s = s.lower()
+    
+    for i in range(len(s)):
+        if s[i] in vowels:
+            count += 1
+        elif s[i] == 'y' and i == len(s) - 1:
+            count += 1
+            
+    return count"
+gpt-4o-mini,HumanEval/65,circular_shift,baseline_raw,False,AssertionError,,ok,"def circular_shift(x, shift):
+    s = str(x)
+    n = len(s)
+    if shift >= n:
+        return s[::-1]
+    return s[-shift:] + s[:-shift]"
+gpt-4o-mini,HumanEval/65,circular_shift,compiled_constraints,False,AssertionError,,ok,"def circular_shift(x, shift):
+    """"""Circular shift the digits of the integer x, shift the digits right by shift
+    and return the result as a string.
+    If shift > number of digits, return digits reversed.
+    >>> circular_shift(12, 1)
+    ""21""
+    >>> circular_shift(12, 2)
+    ""12""
+    """"""
+    s = str(x)
+    n = len(s)
+    if shift >= n:
+        return s[::-1]
+    return s[-shift:] + s[:-shift]"
+gpt-4o-mini,HumanEval/66,digitSum,baseline_raw,True,,,ok,"def digitSum(s):
+    return sum(ord(char) for char in s if char.isupper())"
+gpt-4o-mini,HumanEval/66,digitSum,compiled_constraints,True,,,ok,"def digitSum(s):
+    return sum(ord(char) for char in s if char.isupper())"
+gpt-4o-mini,HumanEval/67,fruit_distribution,baseline_raw,True,,,ok,"def fruit_distribution(s, n):
+    parts = s.split()
+    apples = int(parts[0])
+    oranges = int(parts[3])
+    mangoes = n - apples - oranges
+    return mangoes"
+gpt-4o-mini,HumanEval/67,fruit_distribution,compiled_constraints,True,,,ok,"def fruit_distribution(s, n):
+    parts = s.split()
+    apples = int(parts[0])
+    oranges = int(parts[3])
+    mangoes = n - apples - oranges
+    return mangoes"
+gpt-4o-mini,HumanEval/68,pluck,baseline_raw,True,,,ok,"def pluck(arr):
+    smallest_even = float('inf')
+    smallest_index = -1
+    
+    for index, value in enumerate(arr):
+        if value % 2 == 0:
+            if value < smallest_even:
+                smallest_even = value
+                smallest_index = index
+    
+    if smallest_index == -1:
+        return []
+    
+    return [smallest_even, smallest_index]"
+gpt-4o-mini,HumanEval/68,pluck,compiled_constraints,True,,,ok,"def pluck(arr):
+    smallest_even = float('inf')
+    smallest_index = -1
+    
+    for index, value in enumerate(arr):
+        if value % 2 == 0:  # Check if the value is even
+            if value < smallest_even:  # Found a smaller even value
+                smallest_even = value
+                smallest_index = index
+    
+    if smallest_index == -1:  # No even value found
+        return []
+    
+    return [smallest_even, smallest_index]"
+gpt-4o-mini,HumanEval/69,search,baseline_raw,True,,,ok,"def search(lst):
+    from collections import Counter
+    
+    frequency = Counter(lst)
+    result = -1
+    
+    for num in frequency:
+        if num > 0 and frequency[num] >= num:
+            result = max(result, num)
+    
+    return result"
+gpt-4o-mini,HumanEval/69,search,compiled_constraints,True,,,ok,"def search(lst):
+    from collections import Counter
+    
+    frequency = Counter(lst)
+    result = -1
+    
+    for num in frequency:
+        if num > 0 and frequency[num] >= num:
+            result = max(result, num)
+    
+    return result"
+gpt-4o-mini,HumanEval/70,strange_sort_list,baseline_raw,True,,,ok,"def strange_sort_list(lst):
+    if not lst:
+        return []
+    
+    lst.sort()
+    result = []
+    left, right = 0, len(lst) - 1
+    
+    while left <= right:
+        if left == right:
+            result.append(lst[left])
+        else:
+            result.append(lst[left])
+            result.append(lst[right])
+        left += 1
+        right -= 1
+    
+    return result"
+gpt-4o-mini,HumanEval/70,strange_sort_list,compiled_constraints,True,,,ok,"def strange_sort_list(lst):
+    if not lst:
+        return []
+    
+    sorted_lst = sorted(lst)
+    result = []
+    left, right = 0, len(sorted_lst) - 1
+    
+    while left <= right:
+        if left == right:
+            result.append(sorted_lst[left])
+        else:
+            result.append(sorted_lst[left])
+            result.append(sorted_lst[right])
+        left += 1
+        right -= 1
+    
+    return result"
+gpt-4o-mini,HumanEval/71,triangle_area,baseline_raw,True,,,ok,"def triangle_area(a, b, c):
+    if a + b > c and a + c > b and b + c > a:
+        s = (a + b + c) / 2
+        area = (s * (s - a) * (s - b) * (s - c)) ** 0.5
+        return round(area, 2)
+    else:
+        return -1"
+gpt-4o-mini,HumanEval/71,triangle_area,compiled_constraints,True,,,ok,"def triangle_area(a, b, c):
+    if a + b > c and a + c > b and b + c > a:
+        s = (a + b + c) / 2
+        area = (s * (s - a) * (s - b) * (s - c)) ** 0.5
+        return round(area, 2)
+    else:
+        return -1"
+gpt-4o-mini,HumanEval/72,will_it_fly,baseline_raw,True,,,ok,"def will_it_fly(q, w):
+    return q == q[::-1] and sum(q) <= w"
+gpt-4o-mini,HumanEval/72,will_it_fly,compiled_constraints,True,,,ok,"def will_it_fly(q, w):
+    return q == q[::-1] and sum(q) <= w"
+gpt-4o-mini,HumanEval/73,smallest_change,baseline_raw,True,,,ok,"def smallest_change(arr):
+    n = len(arr)
+    changes = 0
+    
+    for i in range(n // 2):
+        if arr[i] != arr[n - 1 - i]:
+            changes += 1
+            
+    return changes"
+gpt-4o-mini,HumanEval/73,smallest_change,compiled_constraints,True,,,ok,"def smallest_change(arr):
+    changes = 0
+    n = len(arr)
+    
+    for i in range(n // 2):
+        if arr[i] != arr[n - 1 - i]:
+            changes += 1
+            
+    return changes"
+gpt-4o-mini,HumanEval/74,total_match,baseline_raw,True,,,ok,"def total_match(lst1, lst2):
+    total_chars_lst1 = sum(len(s) for s in lst1)
+    total_chars_lst2 = sum(len(s) for s in lst2)
+    
+    if total_chars_lst1 < total_chars_lst2:
+        return lst1
+    else:
+        return lst2 if total_chars_lst1 > total_chars_lst2 else lst1"
+gpt-4o-mini,HumanEval/74,total_match,compiled_constraints,True,,,ok,"def total_match(lst1, lst2):
+    total_chars_lst1 = sum(len(s) for s in lst1)
+    total_chars_lst2 = sum(len(s) for s in lst2)
+    
+    if total_chars_lst1 < total_chars_lst2:
+        return lst1
+    else:
+        return lst2 if total_chars_lst2 < total_chars_lst1 else lst1"
+gpt-4o-mini,HumanEval/75,is_multiply_prime,baseline_raw,True,,,ok,"def is_multiply_prime(a):
+    def is_prime(n):
+        if n <= 1:
+            return False
+        for i in range(2, int(n**0.5) + 1):
+            if n % i == 0:
+                return False
+        return True
+
+    primes = [i for i in range(2, 100) if is_prime(i)]
+    
+    for i in range(len(primes)):
+        for j in range(i, len(primes)):
+            for k in range(j, len(primes)):
+                if primes[i] * primes[j] * primes[k] == a:
+                    return True
+    return False"
+gpt-4o-mini,HumanEval/75,is_multiply_prime,compiled_constraints,True,,,ok,"def is_multiply_prime(a):
+    def is_prime(n):
+        if n <= 1:
+            return False
+        for i in range(2, int(n**0.5) + 1):
+            if n % i == 0:
+                return False
+        return True
+
+    primes = [i for i in range(2, 100) if is_prime(i)]
+    
+    for i in range(len(primes)):
+        for j in range(i, len(primes)):
+            for k in range(j, len(primes)):
+                if primes[i] * primes[j] * primes[k] == a:
+                    return True
+    return False"
+gpt-4o-mini,HumanEval/76,is_simple_power,baseline_raw,True,,,ok,"def is_simple_power(x, n):
+    if n <= 1:
+        return x == n
+    power = 1
+    while power < x:
+        power *= n
+    return power == x"
+gpt-4o-mini,HumanEval/76,is_simple_power,compiled_constraints,True,,,ok,"def is_simple_power(x, n):
+    if n <= 1:
+        return x == 1 and n == 1
+    power = 1
+    while power < x:
+        power *= n
+    return power == x"
+gpt-4o-mini,HumanEval/77,iscube,baseline_raw,False,TypeError,type complex doesn't define __round__ method,ok,"def iscube(a):
+    return round(a ** (1/3)) ** 3 == a"
+gpt-4o-mini,HumanEval/77,iscube,compiled_constraints,False,TypeError,type complex doesn't define __round__ method,ok,"def iscube(a):
+    return round(a ** (1/3)) ** 3 == a"
+gpt-4o-mini,HumanEval/78,hex_key,baseline_raw,True,,,ok,"def hex_key(num):
+    prime_hex_digits = {'2', '3', '5', '7', 'B', 'D'}
+    count = 0
+    for digit in num:
+        if digit in prime_hex_digits:
+            count += 1
+    return count"
+gpt-4o-mini,HumanEval/78,hex_key,compiled_constraints,True,,,ok,"def hex_key(num):
+    prime_hex_digits = {'2', '3', '5', '7', 'B', 'D'}
+    count = 0
+    for char in num:
+        if char in prime_hex_digits:
+            count += 1
+    return count"
+gpt-4o-mini,HumanEval/79,decimal_to_binary,baseline_raw,True,,,ok,"def decimal_to_binary(decimal):
+    binary = bin(decimal)[2:]  # Convert to binary and remove the '0b' prefix
+    return f""db{binary}db"""
+gpt-4o-mini,HumanEval/79,decimal_to_binary,compiled_constraints,True,,,ok,"def decimal_to_binary(decimal):
+    """"""You will be given a number in decimal form and your task is to convert it to
+    binary format. The function should return a string, with each character representing a binary
+    number. Each character in the string will be '0' or '1'.
+
+    There will be an extra couple of characters 'db' at the beginning and at the end of the string.
+    The extra characters are there to help with the format.
+
+    Examples:
+    decimal_to_binary(15)   # returns ""db1111db""
+    decimal_to_binary(32)   # returns ""db100000db""
+    """"""
+    binary_representation = bin(decimal)[2:]
+    return f""db{binary_representation}db"""
+gpt-4o-mini,HumanEval/80,is_happy,baseline_raw,True,,,ok,"def is_happy(s):
+    if len(s) < 3:
+        return False
+    for i in range(len(s) - 2):
+        if s[i] == s[i + 1] or s[i] == s[i + 2] or s[i + 1] == s[i + 2]:
+            return False
+    return True"
+gpt-4o-mini,HumanEval/80,is_happy,compiled_constraints,True,,,ok,"def is_happy(s):
+    if len(s) < 3:
+        return False
+    for i in range(len(s) - 2):
+        if s[i] == s[i + 1] or s[i] == s[i + 2] or s[i + 1] == s[i + 2]:
+            return False
+    return True"
+gpt-4o-mini,HumanEval/81,numerical_letter_grade,baseline_raw,True,,,ok,"def numerical_letter_grade(grades):
+    letter_grades = []
+    for gpa in grades:
+        if gpa == 4.0:
+            letter_grades.append('A+')
+        elif gpa > 3.7:
+            letter_grades.append('A')
+        elif gpa > 3.3:
+            letter_grades.append('A-')
+        elif gpa > 3.0:
+            letter_grades.append('B+')
+        elif gpa > 2.7:
+            letter_grades.append('B')
+        elif gpa > 2.3:
+            letter_grades.append('B-')
+        elif gpa > 2.0:
+            letter_grades.append('C+')
+        elif gpa > 1.7:
+            letter_grades.append('C')
+        elif gpa > 1.3:
+            letter_grades.append('C-')
+        elif gpa > 1.0:
+            letter_grades.append('D+')
+        elif gpa > 0.7:
+            letter_grades.append('D')
+        elif gpa > 0.0:
+            letter_grades.append('D-')
+        else:
+            letter_grades.append('E')
+    return letter_grades"
+gpt-4o-mini,HumanEval/81,numerical_letter_grade,compiled_constraints,True,,,ok,"def numerical_letter_grade(grades):
+    letter_grades = []
+    for gpa in grades:
+        if gpa == 4.0:
+            letter_grades.append('A+')
+        elif gpa > 3.7:
+            letter_grades.append('A')
+        elif gpa > 3.3:
+            letter_grades.append('A-')
+        elif gpa > 3.0:
+            letter_grades.append('B+')
+        elif gpa > 2.7:
+            letter_grades.append('B')
+        elif gpa > 2.3:
+            letter_grades.append('B-')
+        elif gpa > 2.0:
+            letter_grades.append('C+')
+        elif gpa > 1.7:
+            letter_grades.append('C')
+        elif gpa > 1.3:
+            letter_grades.append('C-')
+        elif gpa > 1.0:
+            letter_grades.append('D+')
+        elif gpa > 0.7:
+            letter_grades.append('D')
+        elif gpa > 0.0:
+            letter_grades.append('D-')
+        else:
+            letter_grades.append('E')
+    return letter_grades"
+gpt-4o-mini,HumanEval/82,prime_length,baseline_raw,True,,,ok,"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def prime_length(string):
+    return is_prime(len(string))"
+gpt-4o-mini,HumanEval/82,prime_length,compiled_constraints,True,,,ok,"def prime_length(string):
+    def is_prime(n):
+        if n <= 1:
+            return False
+        for i in range(2, int(n**0.5) + 1):
+            if n % i == 0:
+                return False
+        return True
+
+    return is_prime(len(string))"
+gpt-4o-mini,HumanEval/83,starts_one_ends,baseline_raw,True,,,ok,"def starts_one_ends(n):
+    if n < 1:
+        return 0
+    
+    # Count of n-digit numbers
+    total_n_digit_numbers = 9 * (10 ** (n - 1))
+    
+    # Count of n-digit numbers that start with 1
+    start_with_1 = 10 ** (n - 1)
+    
+    # Count of n-digit numbers that end with 1
+    end_with_1 = total_n_digit_numbers // 10
+    
+    # Count of n-digit numbers that both start and end with 1
+    start_and_end_with_1 = 10 ** (n - 2) if n > 1 else 0
+    
+    # Total count of numbers that start or end with 1
+    return start_with_1 + end_with_1 - start_and_end_with_1"
+gpt-4o-mini,HumanEval/83,starts_one_ends,compiled_constraints,False,AssertionError,,ok,"def starts_one_ends(n):
+    if n < 1:
+        return 0
+    
+    # Count of n-digit numbers
+    total_n_digit_numbers = 9 * (10 ** (n - 1))
+    
+    # Count of n-digit numbers that start with 1
+    start_with_1 = 10 ** (n - 1)
+    
+    # Count of n-digit numbers that end with 1
+    end_with_1 = total_n_digit_numbers // 10
+    
+    # Count of n-digit numbers that start and end with 1
+    start_and_end_with_1 = 1 if n > 1 else 0
+    
+    # Total count of numbers that start or end with 1
+    return start_with_1 + end_with_1 - start_and_end_with_1"
+gpt-4o-mini,HumanEval/84,solve,baseline_raw,True,,,ok,"def solve(N):
+    digit_sum = sum(int(digit) for digit in str(N))
+    return bin(digit_sum)[2:]"
+gpt-4o-mini,HumanEval/84,solve,compiled_constraints,True,,,ok,"def solve(N):
+    digit_sum = sum(int(digit) for digit in str(N))
+    return bin(digit_sum)[2:]"
+gpt-4o-mini,HumanEval/85,add,baseline_raw,True,,,ok,"def add(lst):
+    return sum(lst[i] for i in range(1, len(lst), 2) if lst[i] % 2 == 0)"
+gpt-4o-mini,HumanEval/85,add,compiled_constraints,True,,,ok,"def add(lst):
+    """"""Given a non-empty list of integers lst. add the even elements that are at odd indices..
+
+    Examples:
+        add([4, 2, 6, 7]) ==> 2 
+    """"""
+    return sum(lst[i] for i in range(1, len(lst), 2) if lst[i] % 2 == 0)"
+gpt-4o-mini,HumanEval/86,anti_shuffle,baseline_raw,True,,,ok,"def anti_shuffle(s):
+    def sort_word(word):
+        return ''.join(sorted(word))
+    
+    words = s.split(' ')
+    sorted_words = [sort_word(word) for word in words]
+    return ' '.join(sorted_words)"
+gpt-4o-mini,HumanEval/86,anti_shuffle,compiled_constraints,True,,,ok,"def anti_shuffle(s):
+    def sort_word(word):
+        return ''.join(sorted(word))
+    
+    words = s.split(' ')
+    sorted_words = [sort_word(word) for word in words]
+    return ' '.join(sorted_words)"
+gpt-4o-mini,HumanEval/87,get_row,baseline_raw,True,,,ok,"def get_row(lst, x):
+    coordinates = []
+    for i, row in enumerate(lst):
+        for j, value in enumerate(row):
+            if value == x:
+                coordinates.append((i, j))
+    coordinates.sort(key=lambda coord: (coord[0], -coord[1]))
+    return coordinates"
+gpt-4o-mini,HumanEval/87,get_row,compiled_constraints,True,,,ok,"def get_row(lst, x):
+    coordinates = []
+    
+    for i, row in enumerate(lst):
+        for j, value in enumerate(row):
+            if value == x:
+                coordinates.append((i, j))
+    
+    # Sort by row (ascending) and then by column (descending)
+    coordinates.sort(key=lambda coord: (coord[0], -coord[1]))
+    
+    return coordinates"
+gpt-4o-mini,HumanEval/88,sort_array,baseline_raw,True,,,ok,"def sort_array(array):
+    if not array:
+        return []
+    
+    first = array[0]
+    last = array[-1]
+    sum_first_last = first + last
+    
+    sorted_array = sorted(array)
+    
+    if sum_first_last % 2 == 0:
+        return sorted_array[::-1]
+    else:
+        return sorted_array"
+gpt-4o-mini,HumanEval/88,sort_array,compiled_constraints,True,,,ok,"def sort_array(array):
+    if not array:
+        return []
+    
+    first = array[0]
+    last = array[-1]
+    sum_first_last = first + last
+    
+    sorted_array = sorted(array)
+    
+    if sum_first_last % 2 == 0:
+        return sorted_array[::-1]
+    else:
+        return sorted_array"
+gpt-4o-mini,HumanEval/89,encrypt,baseline_raw,True,,,ok,"def encrypt(s):
+    result = []
+    for char in s:
+        if char.isalpha():
+            # Calculate the new character by shifting down the alphabet
+            new_char = chr((ord(char) - ord('a') + 4) % 26 + ord('a')) if char.islower() else chr((ord(char) - ord('A') + 4) % 26 + ord('A'))
+            result.append(new_char)
+    return ''.join(result)"
+gpt-4o-mini,HumanEval/89,encrypt,compiled_constraints,False,AssertionError,This prints if this assert fails 1 (good for debugging!),ok,"def encrypt(s):
+    result = []
+    for char in s:
+        if char.isalpha():
+            # Shift the character by 2 positions down the alphabet
+            new_char = chr((ord(char) - ord('a') + 2) % 26 + ord('a')) if char.islower() else chr((ord(char) - ord('A') + 2) % 26 + ord('A'))
+            result.append(new_char)
+    return ''.join(result)"
+gpt-4o-mini,HumanEval/90,next_smallest,baseline_raw,True,,,ok,"def next_smallest(lst):
+    unique_elements = list(set(lst))
+    if len(unique_elements) < 2:
+        return None
+    unique_elements.sort()
+    return unique_elements[1]"
+gpt-4o-mini,HumanEval/90,next_smallest,compiled_constraints,True,,,ok,"def next_smallest(lst):
+    unique_elements = list(set(lst))
+    if len(unique_elements) < 2:
+        return None
+    unique_elements.sort()
+    return unique_elements[1]"
+gpt-4o-mini,HumanEval/91,is_bored,baseline_raw,False,AssertionError,Test 2,ok,"def is_bored(S):
+    sentences = [s.strip() for s in S.split('.') + S.split('?') + S.split('!')]
+    return sum(1 for sentence in sentences if sentence.startswith('I'))"
+gpt-4o-mini,HumanEval/91,is_bored,compiled_constraints,False,AssertionError,Test 2,ok,"def is_bored(S):
+    sentences = [s.strip() for s in S.split('.') + S.split('?') + S.split('!')]
+    return sum(1 for sentence in sentences if sentence.startswith(""I""))"
+gpt-4o-mini,HumanEval/92,any_int,baseline_raw,True,,,ok,"def any_int(x, y, z):
+    if isinstance(x, int) and isinstance(y, int) and isinstance(z, int):
+        return x == y + z or y == x + z or z == x + y
+    return False"
+gpt-4o-mini,HumanEval/92,any_int,compiled_constraints,True,,,ok,"def any_int(x, y, z):
+    if isinstance(x, int) and isinstance(y, int) and isinstance(z, int):
+        return x == y + z or y == x + z or z == x + y
+    return False"
+gpt-4o-mini,HumanEval/93,encode,baseline_raw,False,AssertionError,This prints if this assert fails 1 (good for debugging!),ok,"def encode(message):
+    vowels = 'aeiouAEIOU'
+    encoded_message = []
+    
+    for char in message:
+        if char.isalpha():
+            # Swap case
+            if char in vowels:
+                # Replace vowel with the letter 2 places ahead
+                if char.islower():
+                    new_char = chr(((ord(char) - ord('a') + 2) % 26) + ord('a'))
+                else:
+                    new_char = chr(((ord(char) - ord('A') + 2) % 26) + ord('A'))
+                encoded_message.append(new_char)
+            else:
+                encoded_message.append(char.swapcase())
+        else:
+            encoded_message.append(char)
+    
+    return ''.join(encoded_message)"
+gpt-4o-mini,HumanEval/93,encode,compiled_constraints,False,AssertionError,This prints if this assert fails 1 (good for debugging!),ok,"def encode(message):
+    vowels = 'aeiouAEIOU'
+    encoded_message = []
+    
+    for char in message:
+        if char.isalpha():
+            # Swap case
+            if char in vowels:
+                # Replace vowel with the letter 2 places ahead
+                if char.islower():
+                    new_char = chr(((ord(char) - ord('a') + 2) % 26) + ord('a'))
+                else:
+                    new_char = chr(((ord(char) - ord('A') + 2) % 26) + ord('A'))
+                encoded_message.append(new_char)
+            else:
+                encoded_message.append(char.swapcase())
+        else:
+            encoded_message.append(char)
+    
+    return ''.join(encoded_message)"
+gpt-4o-mini,HumanEval/94,skjkasdkd,baseline_raw,True,,,ok,"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def sum_of_digits(n):
+    return sum(int(digit) for digit in str(n))
+
+def skjkasdkd(lst):
+    largest_prime = None
+    for num in lst:
+        if is_prime(num):
+            if largest_prime is None or num > largest_prime:
+                largest_prime = num
+    if largest_prime is not None:
+        return sum_of_digits(largest_prime)
+    return 0"
+gpt-4o-mini,HumanEval/94,skjkasdkd,compiled_constraints,True,,,ok,"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def sum_of_digits(n):
+    return sum(int(digit) for digit in str(n))
+
+def skjkasdkd(lst):
+    largest_prime = None
+    for num in lst:
+        if is_prime(num):
+            if largest_prime is None or num > largest_prime:
+                largest_prime = num
+    if largest_prime is not None:
+        return sum_of_digits(largest_prime)
+    return 0"
+gpt-4o-mini,HumanEval/95,check_dict_case,baseline_raw,True,,,ok,"def check_dict_case(d):
+    if not d:
+        return False
+    
+    keys = d.keys()
+    all_lower = all(isinstance(k, str) and k.islower() for k in keys)
+    all_upper = all(isinstance(k, str) and k.isupper() for k in keys)
+    
+    return all_lower or all_upper"
+gpt-4o-mini,HumanEval/95,check_dict_case,compiled_constraints,True,,,ok,"def check_dict_case(d):
+    if not d:
+        return False
+    
+    keys = d.keys()
+    all_lower = all(isinstance(key, str) and key.islower() for key in keys)
+    all_upper = all(isinstance(key, str) and key.isupper() for key in keys)
+    
+    return all_lower or all_upper"
+gpt-4o-mini,HumanEval/96,count_up_to,baseline_raw,True,,,ok,"def count_up_to(n):
+    if n < 2:
+        return []
+    
+    primes = []
+    for num in range(2, n):
+        is_prime = True
+        for i in range(2, int(num**0.5) + 1):
+            if num % i == 0:
+                is_prime = False
+                break
+        if is_prime:
+            primes.append(num)
+    
+    return primes"
+gpt-4o-mini,HumanEval/96,count_up_to,compiled_constraints,True,,,ok,"def count_up_to(n):
+    """"""Implement a function that takes an non-negative integer and returns an array of the first n
+    integers that are prime numbers and less than n.
+    for example:
+    count_up_to(5) => [2,3]
+    count_up_to(11) => [2,3,5,7]
+    count_up_to(0) => []
+    count_up_to(20) => [2,3,5,7,11,13,17,19]
+    count_up_to(1) => []
+    count_up_to(18) => [2,3,5,7,11,13,17]
+    """"""
+    
+    def is_prime(num):
+        if num < 2:
+            return False
+        for i in range(2, int(num**0.5) + 1):
+            if num % i == 0:
+                return False
+        return True
+
+    primes = []
+    for i in range(2, n):
+        if is_prime(i):
+            primes.append(i)
+    
+    return primes"
+gpt-4o-mini,HumanEval/97,multiply,baseline_raw,True,,,ok,"def multiply(a, b):
+    unit_digit_a = abs(a) % 10
+    unit_digit_b = abs(b) % 10
+    return unit_digit_a * unit_digit_b"
+gpt-4o-mini,HumanEval/97,multiply,compiled_constraints,True,,,ok,"def multiply(a, b):
+    """"""Complete the function that takes two integers and returns 
+    the product of their unit digits.
+    Assume the input is always valid.
+    Examples:
+    multiply(148, 412) should return 16.
+    multiply(19, 28) should return 72.
+    multiply(2020, 1851) should return 0.
+    multiply(14,-15) should return 20.
+    """"""
+    unit_digit_a = abs(a) % 10
+    unit_digit_b = abs(b) % 10
+    return unit_digit_a * unit_digit_b"
+gpt-4o-mini,HumanEval/98,count_upper,baseline_raw,True,,,ok,"def count_upper(s):
+    count = 0
+    for i in range(0, len(s), 2):
+        if s[i] in 'AEIOU':
+            count += 1
+    return count"
+gpt-4o-mini,HumanEval/98,count_upper,compiled_constraints,True,,,ok,"def count_upper(s):
+    count = 0
+    for i in range(0, len(s), 2):
+        if s[i] in 'AEIOU':
+            count += 1
+    return count"
+gpt-4o-mini,HumanEval/99,closest_integer,baseline_raw,False,AssertionError,Test 3,ok,"def closest_integer(value):
+    num = float(value)
+    lower_int = int(num)
+    upper_int = lower_int + 1
+    
+    if abs(num - lower_int) < abs(num - upper_int):
+        return lower_int
+    elif abs(num - lower_int) > abs(num - upper_int):
+        return upper_int
+    else:
+        return upper_int if num > 0 else lower_int"
+gpt-4o-mini,HumanEval/99,closest_integer,compiled_constraints,False,AssertionError,Test 3,ok,"def closest_integer(value):
+    num = float(value)
+    if num > 0:
+        return int(num + 0.5) if num % 1 >= 0.5 else int(num)
+    else:
+        return int(num - 0.5) if num % 1 <= -0.5 else int(num)"
+gpt-4o-mini,HumanEval/100,make_a_pile,baseline_raw,True,,,ok,"def make_a_pile(n):
+    stones = []
+    for i in range(n):
+        if i == 0:
+            stones.append(n)
+        else:
+            if n % 2 == 0:
+                stones.append(stones[-1] + 2)  # next even number
+            else:
+                stones.append(stones[-1] + 2)  # next odd number
+    return stones"
+gpt-4o-mini,HumanEval/100,make_a_pile,compiled_constraints,True,,,ok,"def make_a_pile(n):
+    result = []
+    for i in range(n):
+        if i == 0:
+            result.append(n)
+        else:
+            if n % 2 == 0:
+                result.append(result[-1] + 2)  # next even number
+            else:
+                result.append(result[-1] + 2)  # next odd number
+    return result"
+gpt-4o-mini,HumanEval/101,words_string,baseline_raw,False,AssertionError,,ok,"def words_string(s):
+    import re
+    return re.findall(r'\S+', s)"
+gpt-4o-mini,HumanEval/101,words_string,compiled_constraints,True,,,ok,"def words_string(s):
+    return [word.strip() for word in s.replace(',', ' ').split()]"
+gpt-4o-mini,HumanEval/102,choose_num,baseline_raw,True,,,ok,"def choose_num(x, y):
+    if x > y:
+        return -1
+    for num in range(y, x - 1, -1):
+        if num % 2 == 0:
+            return num
+    return -1"
+gpt-4o-mini,HumanEval/102,choose_num,compiled_constraints,True,,,ok,"def choose_num(x, y):
+    if x > y:
+        return -1
+    for num in range(y, x - 1, -1):
+        if num % 2 == 0:
+            return num
+    return -1"
+gpt-4o-mini,HumanEval/103,rounded_avg,baseline_raw,True,,,ok,"def rounded_avg(n, m):
+    if n > m:
+        return -1
+    average = sum(range(n, m + 1)) / (m - n + 1)
+    rounded_average = round(average)
+    return bin(rounded_average)"
+gpt-4o-mini,HumanEval/103,rounded_avg,compiled_constraints,True,,,ok,"def rounded_avg(n, m):
+    if n > m:
+        return -1
+    average = sum(range(n, m + 1)) / (m - n + 1)
+    rounded_average = round(average)
+    return bin(rounded_average)"
+gpt-4o-mini,HumanEval/104,unique_digits,baseline_raw,True,,,ok,"def unique_digits(x):
+    def has_even_digit(n):
+        return any(int(digit) % 2 == 0 for digit in str(n))
+    
+    return sorted([num for num in x if not has_even_digit(num)])"
+gpt-4o-mini,HumanEval/104,unique_digits,compiled_constraints,True,,,ok,"def unique_digits(x):
+    """"""Given a list of positive integers x. return a sorted list of all 
+    elements that hasn't any even digit.
+
+    Note: Returned list should be sorted in increasing order.
+    
+    For example:
+    >>> unique_digits([15, 33, 1422, 1])
+    [1, 15, 33]
+    >>> unique_digits([152, 323, 1422, 10])
+    []
+    """"""
+    def has_even_digit(n):
+        return any(int(digit) % 2 == 0 for digit in str(n))
+    
+    result = [num for num in x if not has_even_digit(num)]
+    return sorted(result)"
+gpt-4o-mini,HumanEval/105,by_length,baseline_raw,True,,,ok,"def by_length(arr):
+    valid_numbers = [num for num in arr if 1 <= num <= 9]
+    valid_numbers.sort()
+    valid_numbers.reverse()
+    
+    number_names = {
+        1: ""One"", 2: ""Two"", 3: ""Three"", 4: ""Four"",
+        5: ""Five"", 6: ""Six"", 7: ""Seven"", 8: ""Eight"", 9: ""Nine""
+    }
+    
+    return [number_names[num] for num in valid_numbers]"
+gpt-4o-mini,HumanEval/105,by_length,compiled_constraints,True,,,ok,"def by_length(arr):
+    if not arr:
+        return []
+    
+    # Filter the array to include only integers between 1 and 9
+    filtered = [x for x in arr if 1 <= x <= 9]
+    
+    # Sort the filtered array
+    sorted_arr = sorted(filtered)
+    
+    # Reverse the sorted array
+    reversed_arr = sorted_arr[::-1]
+    
+    # Mapping from digit to its corresponding name
+    digit_to_name = {
+        1: ""One"", 2: ""Two"", 3: ""Three"", 4: ""Four"",
+        5: ""Five"", 6: ""Six"", 7: ""Seven"", 8: ""Eight"", 9: ""Nine""
+    }
+    
+    # Replace each digit by its corresponding name
+    result = [digit_to_name[x] for x in reversed_arr]
+    
+    return result"
+gpt-4o-mini,HumanEval/106,f,baseline_raw,True,,,ok,"def f(n):
+    result = []
+    for i in range(1, n + 1):
+        if i % 2 == 0:
+            factorial = 1
+            for j in range(1, i + 1):
+                factorial *= j
+            result.append(factorial)
+        else:
+            sum_of_numbers = sum(range(1, i + 1))
+            result.append(sum_of_numbers)
+    return result"
+gpt-4o-mini,HumanEval/106,f,compiled_constraints,True,,,ok,"def f(n):
+    result = []
+    for i in range(1, n + 1):
+        if i % 2 == 0:
+            # Calculate factorial
+            factorial = 1
+            for j in range(1, i + 1):
+                factorial *= j
+            result.append(factorial)
+        else:
+            # Calculate sum from 1 to i
+            total_sum = sum(range(1, i + 1))
+            result.append(total_sum)
+    return result"
+gpt-4o-mini,HumanEval/107,even_odd_palindrome,baseline_raw,True,,,ok,"def even_odd_palindrome(n):
+    def is_palindrome(num):
+        return str(num) == str(num)[::-1]
+
+    even_count = 0
+    odd_count = 0
+
+    for i in range(1, n + 1):
+        if is_palindrome(i):
+            if i % 2 == 0:
+                even_count += 1
+            else:
+                odd_count += 1
+
+    return (even_count, odd_count)"
+gpt-4o-mini,HumanEval/107,even_odd_palindrome,compiled_constraints,True,,,ok,"def even_odd_palindrome(n):
+    even_count = 0
+    odd_count = 0
+    
+    for i in range(1, n + 1):
+        if str(i) == str(i)[::-1]:  # Check if the number is a palindrome
+            if i % 2 == 0:
+                even_count += 1
+            else:
+                odd_count += 1
+                
+    return (even_count, odd_count)"
+gpt-4o-mini,HumanEval/108,count_nums,baseline_raw,False,AssertionError,,ok,"def count_nums(arr):
+    def sum_of_digits(n):
+        return sum(int(digit) if n >= 0 else -int(digit) for digit in str(abs(n)))
+    
+    return sum(1 for num in arr if sum_of_digits(num) > 0)"
+gpt-4o-mini,HumanEval/108,count_nums,compiled_constraints,True,,,ok,"def count_nums(arr):
+    def sum_of_digits(n):
+        return sum(int(digit) if n >= 0 else -int(digit) if i == 0 else int(digit) 
+                   for i, digit in enumerate(str(abs(n))))
+    
+    return sum(1 for num in arr if sum_of_digits(num) > 0)"
+gpt-4o-mini,HumanEval/109,move_one_ball,baseline_raw,True,,,ok,"def move_one_ball(arr):
+    if not arr:
+        return True
+    
+    n = len(arr)
+    count = 0
+    
+    for i in range(n):
+        if arr[i] > arr[(i + 1) % n]:
+            count += 1
+            
+    return count <= 1"
+gpt-4o-mini,HumanEval/109,move_one_ball,compiled_constraints,True,,,ok,"def move_one_ball(arr):
+    if not arr:
+        return True
+    
+    n = len(arr)
+    count = 0
+    
+    for i in range(n):
+        if arr[i] > arr[(i + 1) % n]:
+            count += 1
+            
+    return count <= 1"
+gpt-4o-mini,HumanEval/110,exchange,baseline_raw,False,AssertionError,,ok,"def exchange(lst1, lst2):
+    has_even_in_lst2 = any(x % 2 == 0 for x in lst2)
+    needs_even_in_lst1 = any(x % 2 != 0 for x in lst1)
+    
+    if needs_even_in_lst1 and has_even_in_lst2:
+        return ""YES""
+    elif not needs_even_in_lst1:
+        return ""YES""
+    else:
+        return ""NO"""
+gpt-4o-mini,HumanEval/110,exchange,compiled_constraints,True,,,ok,"def exchange(lst1, lst2):
+    even_needed = sum(1 for x in lst1 if x % 2 != 0)
+    even_available = sum(1 for x in lst2 if x % 2 == 0)
+    
+    if even_needed <= even_available:
+        return ""YES""
+    else:
+        return ""NO"""
+gpt-4o-mini,HumanEval/111,histogram,baseline_raw,True,,,ok,"def histogram(test):
+    if not test:
+        return {}
+    
+    counts = {}
+    for letter in test.split():
+        counts[letter] = counts.get(letter, 0) + 1
+    
+    max_count = max(counts.values())
+    return {letter: count for letter, count in counts.items() if count == max_count}"
+gpt-4o-mini,HumanEval/111,histogram,compiled_constraints,True,,,ok,"def histogram(test):
+    if not test:
+        return {}
+    
+    counts = {}
+    for letter in test.split():
+        counts[letter] = counts.get(letter, 0) + 1
+    
+    max_count = max(counts.values())
+    return {letter: count for letter, count in counts.items() if count == max_count}"
+gpt-4o-mini,HumanEval/112,reverse_delete,baseline_raw,True,,,ok,"def reverse_delete(s, c):
+    result = ''.join(char for char in s if char not in c)
+    is_palindrome = result == result[::-1]
+    return (result, is_palindrome)"
+gpt-4o-mini,HumanEval/112,reverse_delete,compiled_constraints,True,,,ok,"def reverse_delete(s, c):
+    result = ''.join(char for char in s if char not in c)
+    is_palindrome = result == result[::-1]
+    return (result, is_palindrome)"
+gpt-4o-mini,HumanEval/113,odd_count,baseline_raw,True,,,ok,"def odd_count(lst):
+    result = []
+    for s in lst:
+        odd_count = sum(1 for char in s if char in '13579')
+        result.append(f""the number of odd elements {odd_count}n the str{odd_count}ng {odd_count} of the {odd_count}nput."")
+    return result"
+gpt-4o-mini,HumanEval/113,odd_count,compiled_constraints,True,,,ok,"def odd_count(lst):
+    result = []
+    for s in lst:
+        odd_count = sum(1 for char in s if char in '13579')
+        result.append(f""the number of odd elements {odd_count}n the str{odd_count}ng {odd_count} of the {odd_count}nput."")
+    return result"
+gpt-4o-mini,HumanEval/114,minSubArraySum,baseline_raw,True,,,ok,"def minSubArraySum(nums):
+    min_sum = float('inf')
+    current_sum = 0
+    
+    for num in nums:
+        current_sum += num
+        if current_sum < min_sum:
+            min_sum = current_sum
+        if current_sum > 0:
+            current_sum = 0
+            
+    return min_sum"
+gpt-4o-mini,HumanEval/114,minSubArraySum,compiled_constraints,True,,,ok,"def minSubArraySum(nums):
+    min_sum = float('inf')
+    current_sum = 0
+    
+    for num in nums:
+        current_sum += num
+        if current_sum < min_sum:
+            min_sum = current_sum
+        if current_sum > 0:
+            current_sum = 0
+            
+    return min_sum"
+gpt-4o-mini,HumanEval/115,max_fill,baseline_raw,False,NameError,name 'math' is not defined,ok,"def max_fill(grid, capacity):
+    total_water = 0
+    
+    for row in grid:
+        total_water += sum(row)
+    
+    if total_water == 0:
+        return 0
+    
+    return math.ceil(total_water / capacity)"
+gpt-4o-mini,HumanEval/115,max_fill,compiled_constraints,False,NameError,name 'math' is not defined,ok,"def max_fill(grid, capacity):
+    total_water = 0
+    
+    for row in grid:
+        total_water += sum(row)
+    
+    # Calculate the number of times buckets need to be lowered
+    times_lowered = math.ceil(total_water / capacity)
+    
+    return times_lowered"
+gpt-4o-mini,HumanEval/116,sort_array,baseline_raw,True,,,ok,"def sort_array(arr):
+    return sorted(arr, key=lambda x: (bin(x).count('1'), x))"
+gpt-4o-mini,HumanEval/116,sort_array,compiled_constraints,True,,,ok,"def sort_array(arr):
+    return sorted(arr, key=lambda x: (bin(x).count('1'), x))"
+gpt-4o-mini,HumanEval/117,select_words,baseline_raw,True,,,ok,"def select_words(s, n):
+    if not s:
+        return []
+    
+    vowels = set(""aeiouAEIOU"")
+    words = s.split()
+    result = []
+    
+    for word in words:
+        consonant_count = sum(1 for char in word if char.isalpha() and char not in vowels)
+        if consonant_count == n:
+            result.append(word)
+    
+    return result"
+gpt-4o-mini,HumanEval/117,select_words,compiled_constraints,True,,,ok,"def select_words(s, n):
+    if not s:
+        return []
+    
+    vowels = set(""aeiouAEIOU"")
+    
+    def count_consonants(word):
+        return sum(1 for char in word if char.isalpha() and char not in vowels)
+    
+    words = s.split()
+    result = [word for word in words if count_consonants(word) == n]
+    
+    return result"
+gpt-4o-mini,HumanEval/118,get_closest_vowel,baseline_raw,True,,,ok,"def get_closest_vowel(word):
+    vowels = ""aeiouAEIOU""
+    n = len(word)
+    
+    for i in range(n - 2, 0, -1):
+        if word[i] in vowels and word[i - 1].isalpha() and word[i + 1].isalpha() and word[i - 1] not in vowels and word[i + 1] not in vowels:
+            return word[i]
+    
+    return """""
+gpt-4o-mini,HumanEval/118,get_closest_vowel,compiled_constraints,True,,,ok,"def get_closest_vowel(word):
+    vowels = ""aeiouAEIOU""
+    n = len(word)
+    
+    for i in range(n - 2, 0, -1):
+        if word[i] in vowels and word[i - 1].isalpha() and word[i + 1].isalpha() and word[i - 1] not in vowels and word[i + 1] not in vowels:
+            return word[i]
+    
+    return """""
+gpt-4o-mini,HumanEval/119,match_parens,baseline_raw,True,,,ok,"def match_parens(lst):
+    def is_good(s):
+        balance = 0
+        for char in s:
+            if char == '(':
+                balance += 1
+            else:
+                balance -= 1
+            if balance < 0:
+                return False
+        return balance == 0
+
+    s1, s2 = lst
+    return 'Yes' if is_good(s1 + s2) or is_good(s2 + s1) else 'No'"
+gpt-4o-mini,HumanEval/119,match_parens,compiled_constraints,True,,,ok,"def match_parens(lst):
+    def is_good(s):
+        balance = 0
+        for char in s:
+            if char == '(':
+                balance += 1
+            else:
+                balance -= 1
+            if balance < 0:
+                return False
+        return balance == 0
+
+    s1, s2 = lst
+    return 'Yes' if is_good(s1 + s2) or is_good(s2 + s1) else 'No'"
+gpt-4o-mini,HumanEval/120,maximum,baseline_raw,False,AssertionError,,ok,"def maximum(arr, k):
+    return sorted(sorted(arr)[-k:])"
+gpt-4o-mini,HumanEval/120,maximum,compiled_constraints,False,AssertionError,,ok,"def maximum(arr, k):
+    return sorted(sorted(arr)[-k:])"
+gpt-4o-mini,HumanEval/121,solution,baseline_raw,True,,,ok,"def solution(lst):
+    return sum(lst[i] for i in range(0, len(lst), 2) if lst[i] % 2 != 0)"
+gpt-4o-mini,HumanEval/121,solution,compiled_constraints,True,,,ok,"def solution(lst):
+    return sum(lst[i] for i in range(0, len(lst), 2) if lst[i] % 2 != 0)"
+gpt-4o-mini,HumanEval/122,add_elements,baseline_raw,True,,,ok,"def add_elements(arr, k):
+    return sum(x for x in arr[:k] if -10 < x < 100)"
+gpt-4o-mini,HumanEval/122,add_elements,compiled_constraints,True,,,ok,"def add_elements(arr, k):
+    sum_of_elements = 0
+    for i in range(min(k, len(arr))):
+        if -100 < arr[i] < 100:  # Check if the element has at most two digits
+            sum_of_elements += arr[i]
+    return sum_of_elements"
+gpt-4o-mini,HumanEval/123,get_odd_collatz,baseline_raw,True,,,ok,"def get_odd_collatz(n):
+    odd_numbers = []
+    while n != 1:
+        if n % 2 == 1:
+            odd_numbers.append(n)
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+    odd_numbers.append(1)  # Include 1 at the end of the sequence
+    return sorted(odd_numbers)"
+gpt-4o-mini,HumanEval/123,get_odd_collatz,compiled_constraints,True,,,ok,"def get_odd_collatz(n):
+    odd_numbers = []
+    while n != 1:
+        if n % 2 == 1:
+            odd_numbers.append(n)
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+    odd_numbers.append(1)  # Include 1 at the end of the sequence
+    return sorted(odd_numbers)"
+gpt-4o-mini,HumanEval/124,valid_date,baseline_raw,True,,,ok,"def valid_date(date):
+    if not date:
+        return False
+    
+    if len(date) != 10 or date[2] != '-' or date[5] != '-':
+        return False
+    
+    try:
+        month = int(date[:2])
+        day = int(date[3:5])
+        year = int(date[6:])
+    except ValueError:
+        return False
+    
+    if month < 1 or month > 12:
+        return False
+    
+    if month in [1, 3, 5, 7, 8, 10, 12]:
+        return 1 <= day <= 31
+    elif month in [4, 6, 9, 11]:
+        return 1 <= day <= 30
+    elif month == 2:
+        return 1 <= day <= 29  # Leap year check can be added if needed
+    
+    return False"
+gpt-4o-mini,HumanEval/124,valid_date,compiled_constraints,True,,,ok,"def valid_date(date):
+    if not date:
+        return False
+    
+    if len(date) != 10 or date[2] != '-' or date[5] != '-':
+        return False
+    
+    try:
+        month = int(date[:2])
+        day = int(date[3:5])
+        year = int(date[6:])
+    except ValueError:
+        return False
+    
+    if month < 1 or month > 12:
+        return False
+    
+    if month in [1, 3, 5, 7, 8, 10, 12]:
+        return 1 <= day <= 31
+    elif month in [4, 6, 9, 11]:
+        return 1 <= day <= 30
+    elif month == 2:
+        return 1 <= day <= 29
+    
+    return False"
+gpt-4o-mini,HumanEval/125,split_words,baseline_raw,True,,,ok,"def split_words(txt):
+    if ' ' in txt:
+        return txt.split()
+    elif ',' in txt:
+        return txt.split(',')
+    else:
+        return sum(1 for char in txt if char.islower() and (ord(char) - ord('a')) % 2 == 1)"
+gpt-4o-mini,HumanEval/125,split_words,compiled_constraints,True,,,ok,"def split_words(txt):
+    if ' ' in txt:
+        return txt.split()
+    elif ',' in txt:
+        return txt.split(',')
+    else:
+        return sum(1 for char in txt if char.islower() and (ord(char) - ord('a')) % 2 == 1)"
+gpt-4o-mini,HumanEval/126,is_sorted,baseline_raw,False,AssertionError,This prints if this assert fails 7 (good for debugging!),ok,"def is_sorted(lst):
+    if len(lst) <= 1:
+        return True
+    
+    seen = set()
+    for i in range(len(lst)):
+        if lst[i] in seen:
+            return False
+        seen.add(lst[i])
+        if i > 0 and lst[i] < lst[i - 1]:
+            return False
+            
+    return True"
+gpt-4o-mini,HumanEval/126,is_sorted,compiled_constraints,False,AssertionError,This prints if this assert fails 7 (good for debugging!),ok,"def is_sorted(lst):
+    if len(lst) <= 1:
+        return True
+    
+    seen = set()
+    for i in range(len(lst)):
+        if lst[i] in seen:
+            return False
+        seen.add(lst[i])
+        if i > 0 and lst[i] < lst[i - 1]:
+            return False
+            
+    return True"
+gpt-4o-mini,HumanEval/127,intersection,baseline_raw,False,AssertionError,,ok,"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def intersection(interval1, interval2):
+    start1, end1 = interval1
+    start2, end2 = interval2
+    
+    # Find the intersection
+    start_intersection = max(start1, start2)
+    end_intersection = min(end1, end2)
+    
+    if start_intersection > end_intersection:
+        return ""NO""
+    
+    length_of_intersection = end_intersection - start_intersection + 1
+    
+    if is_prime(length_of_intersection):
+        return ""YES""
+    else:
+        return ""NO"""
+gpt-4o-mini,HumanEval/127,intersection,compiled_constraints,False,AssertionError,,ok,"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def intersection(interval1, interval2):
+    start1, end1 = interval1
+    start2, end2 = interval2
+    
+    # Find the intersection
+    start_intersection = max(start1, start2)
+    end_intersection = min(end1, end2)
+    
+    if start_intersection > end_intersection:
+        return ""NO""
+    
+    length_of_intersection = end_intersection - start_intersection + 1
+    
+    if is_prime(length_of_intersection):
+        return ""YES""
+    else:
+        return ""NO"""
+gpt-4o-mini,HumanEval/128,prod_signs,baseline_raw,True,,,ok,"def prod_signs(arr):
+    if not arr:
+        return None
+    
+    product_of_signs = 1
+    sum_of_magnitudes = 0
+    
+    for num in arr:
+        if num > 0:
+            sum_of_magnitudes += num
+        elif num < 0:
+            sum_of_magnitudes += -num
+            product_of_signs *= -1
+        else:
+            product_of_signs = 0
+    
+    return sum_of_magnitudes * product_of_signs"
+gpt-4o-mini,HumanEval/128,prod_signs,compiled_constraints,True,,,ok,"def prod_signs(arr):
+    if not arr:
+        return None
+    
+    product_of_signs = 1
+    sum_of_magnitudes = 0
+    
+    for num in arr:
+        if num > 0:
+            product_of_signs *= 1
+            sum_of_magnitudes += num
+        elif num < 0:
+            product_of_signs *= -1
+            sum_of_magnitudes += -num
+        else:
+            product_of_signs *= 0
+    
+    return sum_of_magnitudes * product_of_signs"
+gpt-4o-mini,HumanEval/129,minPath,baseline_raw,True,,,ok,"def minPath(grid, k):
+    from collections import deque
+
+    N = len(grid)
+    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    min_path = None
+
+    def bfs(start_x, start_y):
+        queue = deque([(start_x, start_y, [grid[start_x][start_y]])])
+        while queue:
+            x, y, path = queue.popleft()
+            if len(path) == k:
+                nonlocal min_path
+                if min_path is None or path < min_path:
+                    min_path = path
+                continue
+            for dx, dy in directions:
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < N and 0 <= ny < N:
+                    queue.append((nx, ny, path + [grid[nx][ny]]))
+
+    for i in range(N):
+        for j in range(N):
+            bfs(i, j)
+
+    return min_path"
+gpt-4o-mini,HumanEval/129,minPath,compiled_constraints,True,,,ok,"def minPath(grid, k):
+    from collections import deque
+
+    N = len(grid)
+    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    min_path = None
+
+    def bfs(start_x, start_y):
+        nonlocal min_path
+        queue = deque([(start_x, start_y, [grid[start_x][start_y]])])
+        visited = set((start_x, start_y))
+
+        while queue:
+            x, y, path = queue.popleft()
+
+            if len(path) == k:
+                if min_path is None or path < min_path:
+                    min_path = path
+                continue
+
+            for dx, dy in directions:
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < N and 0 <= ny < N:
+                    new_path = path + [grid[nx][ny]]
+                    queue.append((nx, ny, new_path))
+
+    for i in range(N):
+        for j in range(N):
+            bfs(i, j)
+
+    return min_path"
+gpt-4o-mini,HumanEval/130,tri,baseline_raw,True,,,ok,"def tri(n):
+    def tribonacci_helper(k, memo):
+        if k in memo:
+            return memo[k]
+        if k == 1:
+            result = 3
+        elif k % 2 == 0:
+            result = 1 + k / 2
+        else:
+            result = tribonacci_helper(k - 1, memo) + tribonacci_helper(k - 2, memo) + tribonacci_helper(k + 1, memo)
+        memo[k] = result
+        return result
+
+    memo = {}
+    return [tribonacci_helper(i, memo) for i in range(n + 1)]"
+gpt-4o-mini,HumanEval/130,tri,compiled_constraints,True,,,ok,"def tri(n):
+    def tribonacci_helper(k, memo):
+        if k in memo:
+            return memo[k]
+        if k == 1:
+            result = 3
+        elif k % 2 == 0:
+            result = 1 + k / 2
+        else:
+            result = tribonacci_helper(k - 1, memo) + tribonacci_helper(k - 2, memo) + tribonacci_helper(k + 1, memo)
+        memo[k] = result
+        return result
+
+    memo = {}
+    return [tribonacci_helper(i, memo) for i in range(n + 1)]"
+gpt-4o-mini,HumanEval/131,digits,baseline_raw,True,,,ok,"def digits(n):
+    product = 1
+    has_odd = False
+    
+    while n > 0:
+        digit = n % 10
+        if digit % 2 != 0:  # Check if the digit is odd
+            product *= digit
+            has_odd = True
+        n //= 10  # Remove the last digit
+    
+    return product if has_odd else 0"
+gpt-4o-mini,HumanEval/131,digits,compiled_constraints,True,,,ok,"def digits(n):
+    product = 1
+    has_odd = False
+    
+    for digit in str(n):
+        if int(digit) % 2 != 0:  # Check if the digit is odd
+            product *= int(digit)
+            has_odd = True
+            
+    return product if has_odd else 0"
+gpt-4o-mini,HumanEval/132,is_nested,baseline_raw,False,AssertionError,,ok,"def is_nested(string):
+    stack = []
+    has_nested = False
+    
+    for char in string:
+        if char == '[':
+            stack.append(char)
+        elif char == ']':
+            if stack:
+                stack.pop()
+                if len(stack) > 0:  # Check if there are still open brackets
+                    has_nested = True
+    
+    return has_nested and len(stack) == 0"
+gpt-4o-mini,HumanEval/132,is_nested,compiled_constraints,False,AssertionError,,ok,"def is_nested(string):
+    stack = []
+    has_nested = False
+    
+    for char in string:
+        if char == '[':
+            stack.append(char)
+        elif char == ']':
+            if stack:
+                stack.pop()
+                if len(stack) > 0:  # Check if there is at least one opening bracket left
+                    has_nested = True
+    
+    return has_nested and len(stack) == 0  # Valid if all brackets are closed and at least one nested"
+gpt-4o-mini,HumanEval/133,sum_squares,baseline_raw,True,,,ok,"def sum_squares(lst):
+    import math
+    return sum(math.ceil(x) ** 2 for x in lst)"
+gpt-4o-mini,HumanEval/133,sum_squares,compiled_constraints,True,,,ok,"def sum_squares(lst):
+    import math
+    return sum(math.ceil(x) ** 2 for x in lst)"
+gpt-4o-mini,HumanEval/134,check_if_last_char_is_a_letter,baseline_raw,False,AssertionError,,ok,"def check_if_last_char_is_a_letter(txt):
+    if not txt:
+        return False
+    txt = txt.rstrip()  # Remove trailing spaces
+    last_char = txt[-1]
+    return last_char.isalpha() and (len(txt) == 1 or txt[-2] == ' ')"
+gpt-4o-mini,HumanEval/134,check_if_last_char_is_a_letter,compiled_constraints,False,AssertionError,,ok,"def check_if_last_char_is_a_letter(txt):
+    if not txt:
+        return False
+    txt = txt.rstrip()  # Remove trailing spaces
+    if len(txt) == 0:
+        return False
+    last_char = txt[-1]
+    return last_char.isalpha() and (len(txt) == 1 or txt[-2] == ' ')"
+gpt-4o-mini,HumanEval/135,can_arrange,baseline_raw,True,,,ok,"def can_arrange(arr):
+    for i in range(len(arr) - 1, 0, -1):
+        if arr[i] < arr[i - 1]:
+            return i
+    return -1"
+gpt-4o-mini,HumanEval/135,can_arrange,compiled_constraints,True,,,ok,"def can_arrange(arr):
+    for i in range(len(arr) - 1, 0, -1):
+        if arr[i] < arr[i - 1]:
+            return i
+    return -1"
+gpt-4o-mini,HumanEval/136,largest_smallest_integers,baseline_raw,True,,,ok,"def largest_smallest_integers(lst):
+    largest_negative = None
+    smallest_positive = None
+    
+    for num in lst:
+        if num < 0:
+            if largest_negative is None or num > largest_negative:
+                largest_negative = num
+        elif num > 0:
+            if smallest_positive is None or num < smallest_positive:
+                smallest_positive = num
+    
+    return (largest_negative, smallest_positive)"
+gpt-4o-mini,HumanEval/136,largest_smallest_integers,compiled_constraints,True,,,ok,"def largest_smallest_integers(lst):
+    largest_negative = None
+    smallest_positive = None
+    
+    for num in lst:
+        if num < 0:
+            if largest_negative is None or num > largest_negative:
+                largest_negative = num
+        elif num > 0:
+            if smallest_positive is None or num < smallest_positive:
+                smallest_positive = num
+    
+    return (largest_negative, smallest_positive)"
+gpt-4o-mini,HumanEval/137,compare_one,baseline_raw,True,,,ok,"def compare_one(a, b):
+    def parse_value(value):
+        if isinstance(value, str):
+            value = value.replace(',', '.')
+        return float(value)
+
+    a_parsed = parse_value(a)
+    b_parsed = parse_value(b)
+
+    if a_parsed == b_parsed:
+        return None
+    return a if a_parsed > b_parsed else b"
+gpt-4o-mini,HumanEval/137,compare_one,compiled_constraints,False,AssertionError,,ok,"def compare_one(a, b):
+    def parse_value(value):
+        if isinstance(value, str):
+            value = value.replace(',', '.')
+        return float(value)
+
+    if a == b:
+        return None
+
+    a_parsed = parse_value(a)
+    b_parsed = parse_value(b)
+
+    return a if a_parsed > b_parsed else b"
+gpt-4o-mini,HumanEval/138,is_equal_to_sum_even,baseline_raw,True,,,ok,"def is_equal_to_sum_even(n):
+    if n < 8:
+        return False
+    return n % 2 == 0 and n >= 8"
+gpt-4o-mini,HumanEval/138,is_equal_to_sum_even,compiled_constraints,True,,,ok,"def is_equal_to_sum_even(n):
+    """"""Evaluate whether the given number n can be written as the sum of exactly 4 positive even numbers
+    Example
+    is_equal_to_sum_even(4) == False
+    is_equal_to_sum_even(6) == False
+    is_equal_to_sum_even(8) == True
+    """"""
+    if n < 8:
+        return False
+    return n % 2 == 0 and n >= 8"
+gpt-4o-mini,HumanEval/139,special_factorial,baseline_raw,True,,,ok,"def special_factorial(n):
+    if n <= 0:
+        return 1
+    result = 1
+    for i in range(1, n + 1):
+        factorial = 1
+        for j in range(1, i + 1):
+            factorial *= j
+        result *= factorial
+    return result"
+gpt-4o-mini,HumanEval/139,special_factorial,compiled_constraints,True,,,ok,"def special_factorial(n):
+    if n <= 0:
+        return 1  # Assuming the factorial of 0 is 1, though n should be > 0 as per the docstring.
+    
+    result = 1
+    for i in range(1, n + 1):
+        factorial = 1
+        for j in range(1, i + 1):
+            factorial *= j
+        result *= factorial
+    
+    return result"
+gpt-4o-mini,HumanEval/140,fix_spaces,baseline_raw,True,,,ok,"def fix_spaces(text):
+    if '   ' in text:
+        text = text.replace('   ', '-')
+    text = text.replace(' ', '_')
+    return text.replace('_-_', '-')  # To handle the case where we replaced multiple spaces with a dash and then replaced single spaces with underscores."
+gpt-4o-mini,HumanEval/140,fix_spaces,compiled_constraints,True,,,ok,"def fix_spaces(text):
+    if '   ' in text:
+        text = text.replace('   ', '-')
+        while '  ' in text:
+            text = text.replace('  ', '-')
+    text = text.replace(' ', '_')
+    return text"
+gpt-4o-mini,HumanEval/141,file_name_check,baseline_raw,True,,,ok,"def file_name_check(file_name):
+    if file_name.count('.') != 1:
+        return 'No'
+    
+    name, extension = file_name.split('.')
+    
+    if not name or not name[0].isalpha():
+        return 'No'
+    
+    if extension not in ['txt', 'exe', 'dll']:
+        return 'No'
+    
+    digit_count = sum(c.isdigit() for c in file_name)
+    
+    if digit_count > 3:
+        return 'No'
+    
+    return 'Yes'"
+gpt-4o-mini,HumanEval/141,file_name_check,compiled_constraints,True,,,ok,"def file_name_check(file_name):
+    if file_name.count('.') != 1:
+        return 'No'
+    
+    name, extension = file_name.split('.')
+    
+    if not name or not name[0].isalpha():
+        return 'No'
+    
+    if extension not in ['txt', 'exe', 'dll']:
+        return 'No'
+    
+    digit_count = sum(c.isdigit() for c in file_name)
+    
+    if digit_count > 3:
+        return 'No'
+    
+    return 'Yes'"
+gpt-4o-mini,HumanEval/142,sum_squares,baseline_raw,True,,,ok,"def sum_squares(lst):
+    total = 0
+    for i in range(len(lst)):
+        if i % 3 == 0:
+            total += lst[i] ** 2
+        elif i % 4 == 0:
+            total += lst[i] ** 3
+        else:
+            total += lst[i]
+    return total"
+gpt-4o-mini,HumanEval/142,sum_squares,compiled_constraints,False,AssertionError,,ok,"def sum_squares(lst):
+    total = 0
+    for index, value in enumerate(lst):
+        if index % 3 == 0:
+            total += value ** 2
+        elif index % 4 == 0:
+            total += value ** 3
+    return total"
+gpt-4o-mini,HumanEval/143,words_in_sentence,baseline_raw,True,,,ok,"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def words_in_sentence(sentence):
+    words = sentence.split()
+    prime_length_words = [word for word in words if is_prime(len(word))]
+    return ' '.join(prime_length_words)"
+gpt-4o-mini,HumanEval/143,words_in_sentence,compiled_constraints,True,,,ok,"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def words_in_sentence(sentence):
+    words = sentence.split()
+    prime_length_words = [word for word in words if is_prime(len(word))]
+    return ' '.join(prime_length_words)"
+gpt-4o-mini,HumanEval/144,simplify,baseline_raw,True,,,ok,"def simplify(x, n):
+    num_x, denom_x = map(int, x.split('/'))
+    num_n, denom_n = map(int, n.split('/'))
+    
+    # Calculate the product of the fractions
+    product_num = num_x * num_n
+    product_denom = denom_x * denom_n
+    
+    # Check if the product is a whole number
+    return product_num % product_denom == 0"
+gpt-4o-mini,HumanEval/144,simplify,compiled_constraints,True,,,ok,"def simplify(x, n):
+    numerator_x, denominator_x = map(int, x.split('/'))
+    numerator_n, denominator_n = map(int, n.split('/'))
+    
+    # Calculate the product of the fractions
+    product_numerator = numerator_x * numerator_n
+    product_denominator = denominator_x * denominator_n
+    
+    # Check if the product is a whole number
+    return product_numerator % product_denominator == 0"
+gpt-4o-mini,HumanEval/145,order_by_points,baseline_raw,False,AssertionError,,ok,"def order_by_points(nums):
+    def digit_sum(n):
+        return sum(int(d) for d in str(abs(n)))
+    
+    return sorted(nums, key=lambda x: (digit_sum(x), nums.index(x)))"
+gpt-4o-mini,HumanEval/145,order_by_points,compiled_constraints,False,AssertionError,,ok,"def order_by_points(nums):
+    def digit_sum(n):
+        return sum(int(d) for d in str(abs(n)))
+    
+    return sorted(nums, key=lambda x: (digit_sum(x), nums.index(x)))"
+gpt-4o-mini,HumanEval/146,specialFilter,baseline_raw,True,,,ok,"def specialFilter(nums):
+    def is_first_and_last_odd(n):
+        str_n = str(abs(n))
+        return int(str_n[0]) % 2 == 1 and int(str_n[-1]) % 2 == 1
+
+    count = 0
+    for num in nums:
+        if num > 10 and is_first_and_last_odd(num):
+            count += 1
+    return count"
+gpt-4o-mini,HumanEval/146,specialFilter,compiled_constraints,True,,,ok,"def specialFilter(nums):
+    def is_odd_digit(digit):
+        return digit in {'1', '3', '5', '7', '9'}
+    
+    count = 0
+    for num in nums:
+        if num > 10:
+            str_num = str(abs(num))
+            if is_odd_digit(str_num[0]) and is_odd_digit(str_num[-1]):
+                count += 1
+    return count"
+gpt-4o-mini,HumanEval/147,get_max_triples,baseline_raw,True,,,ok,"def get_max_triples(n):
+    a = [i * i - i + 1 for i in range(1, n + 1)]
+    count = 0
+    
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                if (a[i] + a[j] + a[k]) % 3 == 0:
+                    count += 1
+                    
+    return count"
+gpt-4o-mini,HumanEval/147,get_max_triples,compiled_constraints,True,,,ok,"def get_max_triples(n):
+    a = [i * i - i + 1 for i in range(1, n + 1)]
+    count = 0
+    
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                if (a[i] + a[j] + a[k]) % 3 == 0:
+                    count += 1
+                    
+    return count"
+gpt-4o-mini,HumanEval/148,bf,baseline_raw,True,,,ok,"def bf(planet1, planet2):
+    planets = [""Mercury"", ""Venus"", ""Earth"", ""Mars"", ""Jupiter"", ""Saturn"", ""Uranus"", ""Neptune""]
+    
+    if planet1 not in planets or planet2 not in planets:
+        return ()
+    
+    index1 = planets.index(planet1)
+    index2 = planets.index(planet2)
+    
+    if index1 > index2:
+        index1, index2 = index2, index1
+    
+    return tuple(planets[index1 + 1:index2])"
+gpt-4o-mini,HumanEval/148,bf,compiled_constraints,True,,,ok,"def bf(planet1, planet2):
+    planets = [""Mercury"", ""Venus"", ""Earth"", ""Mars"", ""Jupiter"", ""Saturn"", ""Uranus"", ""Neptune""]
+    
+    if planet1 not in planets or planet2 not in planets:
+        return ()
+    
+    index1 = planets.index(planet1)
+    index2 = planets.index(planet2)
+    
+    start = min(index1, index2) + 1
+    end = max(index1, index2)
+    
+    return tuple(planets[start:end])"
+gpt-4o-mini,HumanEval/149,sorted_list_sum,baseline_raw,True,,,ok,"def sorted_list_sum(lst):
+    filtered_list = [s for s in lst if len(s) % 2 == 0]
+    return sorted(filtered_list, key=lambda x: (len(x), x))"
+gpt-4o-mini,HumanEval/149,sorted_list_sum,compiled_constraints,True,,,ok,"def sorted_list_sum(lst):
+    filtered_list = [s for s in lst if len(s) % 2 == 0]
+    return sorted(filtered_list, key=lambda x: (len(x), x))"
+gpt-4o-mini,HumanEval/150,x_or_y,baseline_raw,True,,,ok,"def x_or_y(n, x, y):
+    def is_prime(num):
+        if num <= 1:
+            return False
+        for i in range(2, int(num**0.5) + 1):
+            if num % i == 0:
+                return False
+        return True
+
+    return x if is_prime(n) else y"
+gpt-4o-mini,HumanEval/150,x_or_y,compiled_constraints,True,,,ok,"def x_or_y(n, x, y):
+    def is_prime(num):
+        if num <= 1:
+            return False
+        for i in range(2, int(num**0.5) + 1):
+            if num % i == 0:
+                return False
+        return True
+
+    return x if is_prime(n) else y"
+gpt-4o-mini,HumanEval/151,double_the_difference,baseline_raw,True,,,ok,"def double_the_difference(lst):
+    return sum(x**2 for x in lst if isinstance(x, int) and x > 0 and x % 2 != 0)"
+gpt-4o-mini,HumanEval/151,double_the_difference,compiled_constraints,True,,,ok,"def double_the_difference(lst):
+    total = 0
+    for num in lst:
+        if isinstance(num, int) and num >= 0 and num % 2 != 0:
+            total += num ** 2
+    return total"
+gpt-4o-mini,HumanEval/152,compare,baseline_raw,True,,,ok,"def compare(game, guess):
+    return [abs(g - s) for g, s in zip(guess, game)]"
+gpt-4o-mini,HumanEval/152,compare,compiled_constraints,True,,,ok,"def compare(game, guess):
+    return [abs(g - s) for g, s in zip(guess, game)]"
+gpt-4o-mini,HumanEval/153,Strongest_Extension,baseline_raw,True,,,ok,"def Strongest_Extension(class_name, extensions):
+    def strength(extension):
+        CAP = sum(1 for c in extension if c.isupper())
+        SM = sum(1 for c in extension if c.islower())
+        return CAP - SM
+
+    strongest_extension = None
+    max_strength = float('-inf')
+
+    for extension in extensions:
+        current_strength = strength(extension)
+        if current_strength > max_strength:
+            max_strength = current_strength
+            strongest_extension = extension
+
+    return f""{class_name}.{strongest_extension}"""
+gpt-4o-mini,HumanEval/153,Strongest_Extension,compiled_constraints,True,,,ok,"def Strongest_Extension(class_name, extensions):
+    strongest_extension = None
+    strongest_strength = float('-inf')
+    
+    for extension in extensions:
+        CAP = sum(1 for char in extension if char.isupper())
+        SM = sum(1 for char in extension if char.islower())
+        strength = CAP - SM
+        
+        if strength > strongest_strength:
+            strongest_strength = strength
+            strongest_extension = extension
+            
+    return f""{class_name}.{strongest_extension}"""
+gpt-4o-mini,HumanEval/154,cycpattern_check,baseline_raw,False,AssertionError,test #1,ok,"def cycpattern_check(a, b):
+    if len(b) == 0:
+        return True
+    if len(a) == 0 or len(b) > len(a):
+        return False
+    doubled_b = b + b
+    return b in doubled_b and a in doubled_b"
+gpt-4o-mini,HumanEval/154,cycpattern_check,compiled_constraints,True,,,ok,"def cycpattern_check(a, b):
+    if len(b) == 0:
+        return True
+    if len(a) < len(b):
+        return False
+    b_rotations = [b[i:] + b[:i] for i in range(len(b))]
+    for rotation in b_rotations:
+        if rotation in a:
+            return True
+    return False"
+gpt-4o-mini,HumanEval/155,even_odd_count,baseline_raw,True,,,ok,"def even_odd_count(num):
+    num_str = str(abs(num))
+    even_count = sum(1 for digit in num_str if int(digit) % 2 == 0)
+    odd_count = sum(1 for digit in num_str if int(digit) % 2 != 0)
+    return (even_count, odd_count)"
+gpt-4o-mini,HumanEval/155,even_odd_count,compiled_constraints,True,,,ok,"def even_odd_count(num):
+    """"""Given an integer. return a tuple that has the number of even and odd digits respectively.
+
+     Example:
+        even_odd_count(-12) ==> (1, 1)
+        even_odd_count(123) ==> (1, 2)
+    """"""
+    num_str = str(abs(num))
+    even_count = sum(1 for digit in num_str if int(digit) % 2 == 0)
+    odd_count = sum(1 for digit in num_str if int(digit) % 2 != 0)
+    return (even_count, odd_count)"
+gpt-4o-mini,HumanEval/156,int_to_mini_roman,baseline_raw,True,,,ok,"def int_to_mini_roman(number):
+    if not (1 <= number <= 1000):
+        raise ValueError(""Number must be between 1 and 1000"")
+    
+    roman_numerals = [
+        (1000, 'm'), (900, 'cm'), (500, 'd'), (400, 'cd'),
+        (100, 'c'), (90, 'xc'), (50, 'l'), (40, 'xl'),
+        (10, 'x'), (9, 'ix'), (5, 'v'), (4, 'iv'),
+        (1, 'i')
+    ]
+    
+    result = []
+    for value, numeral in roman_numerals:
+        while number >= value:
+            result.append(numeral)
+            number -= value
+            
+    return ''.join(result)"
+gpt-4o-mini,HumanEval/156,int_to_mini_roman,compiled_constraints,True,,,ok,"def int_to_mini_roman(number):
+    if not (1 <= number <= 1000):
+        raise ValueError(""Number must be between 1 and 1000"")
+    
+    roman_numerals = [
+        (1000, 'm'), (900, 'cm'), (500, 'd'), (400, 'cd'),
+        (100, 'c'), (90, 'xc'), (50, 'l'), (40, 'xl'),
+        (10, 'x'), (9, 'ix'), (5, 'v'), (4, 'iv'),
+        (1, 'i')
+    ]
+    
+    result = []
+    
+    for value, numeral in roman_numerals:
+        while number >= value:
+            result.append(numeral)
+            number -= value
+    
+    return ''.join(result)"
+gpt-4o-mini,HumanEval/157,right_angle_triangle,baseline_raw,True,,,ok,"def right_angle_triangle(a, b, c):
+    sides = sorted([a, b, c])
+    return sides[0]**2 + sides[1]**2 == sides[2]**2"
+gpt-4o-mini,HumanEval/157,right_angle_triangle,compiled_constraints,True,,,ok,"def right_angle_triangle(a, b, c):
+    sides = sorted([a, b, c])
+    return sides[0]**2 + sides[1]**2 == sides[2]**2"
+gpt-4o-mini,HumanEval/158,find_max,baseline_raw,True,,,ok,"def find_max(words):
+    def unique_char_count(word):
+        return len(set(word))
+    
+    max_word = """"
+    max_unique_count = 0
+    
+    for word in words:
+        unique_count = unique_char_count(word)
+        if (unique_count > max_unique_count) or (unique_count == max_unique_count and word < max_word):
+            max_word = word
+            max_unique_count = unique_count
+            
+    return max_word"
+gpt-4o-mini,HumanEval/158,find_max,compiled_constraints,True,,,ok,"def find_max(words):
+    max_unique_count = 0
+    result_word = """"
+    
+    for word in words:
+        unique_chars = set(word)
+        unique_count = len(unique_chars)
+        
+        if (unique_count > max_unique_count) or (unique_count == max_unique_count and word < result_word):
+            max_unique_count = unique_count
+            result_word = word
+            
+    return result_word"
+gpt-4o-mini,HumanEval/159,eat,baseline_raw,True,,,ok,"def eat(number, need, remaining):
+    if remaining >= need:
+        total_eaten = number + need
+        carrots_left = remaining - need
+    else:
+        total_eaten = number + remaining
+        carrots_left = 0
+    
+    return [total_eaten, carrots_left]"
+gpt-4o-mini,HumanEval/159,eat,compiled_constraints,True,,,ok,"def eat(number, need, remaining):
+    if remaining >= need:
+        total_eaten = number + need
+        carrots_left = remaining - need
+    else:
+        total_eaten = number + remaining
+        carrots_left = 0
+    
+    return [total_eaten, carrots_left]"
+gpt-4o-mini,HumanEval/160,do_algebra,baseline_raw,True,,,ok,"def do_algebra(operator, operand):
+    expression = str(operand[0])
+    for op, num in zip(operator, operand[1:]):
+        expression += f"" {op} {num}""
+    return eval(expression)"
+gpt-4o-mini,HumanEval/160,do_algebra,compiled_constraints,True,,,ok,"def do_algebra(operator, operand):
+    expression = str(operand[0])
+    for op, num in zip(operator, operand[1:]):
+        expression += f"" {op} {num}""
+    return eval(expression)"
+gpt-4o-mini,HumanEval/161,solve,baseline_raw,True,,,ok,"def solve(s):
+    if any(c.isalpha() for c in s):
+        return ''.join(c.swapcase() if c.isalpha() else c for c in s)
+    else:
+        return s[::-1]"
+gpt-4o-mini,HumanEval/161,solve,compiled_constraints,True,,,ok,"def solve(s):
+    if any(c.isalpha() for c in s):
+        return ''.join(c.swapcase() if c.isalpha() else c for c in s)
+    else:
+        return s[::-1]"
+gpt-4o-mini,HumanEval/162,string_to_md5,baseline_raw,True,,,ok,"import hashlib
+
+def string_to_md5(text):
+    if text == """":
+        return None
+    return hashlib.md5(text.encode()).hexdigest()"
+gpt-4o-mini,HumanEval/162,string_to_md5,compiled_constraints,True,,,ok,"import hashlib
+
+def string_to_md5(text):
+    """"""
+    Given a string 'text', return its md5 hash equivalent string.
+    If 'text' is an empty string, return None.
+
+    >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'
+    """"""
+    if text == """":
+        return None
+    return hashlib.md5(text.encode()).hexdigest()"
+gpt-4o-mini,HumanEval/163,generate_integers,baseline_raw,False,AssertionError,Test 1,ok,"def generate_integers(a, b):
+    start = min(a, b)
+    end = max(a, b)
+    return [i for i in range(start, end + 1) if i % 2 == 0]"
+gpt-4o-mini,HumanEval/163,generate_integers,compiled_constraints,False,AssertionError,Test 1,ok,"def generate_integers(a, b):
+    if a > b:
+        a, b = b, a
+    return [i for i in range(a, b + 1) if i % 2 == 0]"

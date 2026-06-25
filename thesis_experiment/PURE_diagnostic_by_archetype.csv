@@ -1,0 +1,12 @@
+archetype,mean,count
+Ambiguous,1.0,41
+Ambiguous+Incomplete,1.0,170
+Ambiguous+Incomplete+Inconsistent,1.0,56
+Ambiguous+Incomplete+NonVerifiable,1.0,238
+Ambiguous+Incomplete+NonVerifiable+Inconsistent,1.0,118
+Ambiguous+Inconsistent,1.0,1
+Ambiguous+NonVerifiable,1.0,44
+Incomplete+NonVerifiable,1.0,1
+NonVerifiable,1.0,11
+HighQuality,0.005,194
+Incomplete,0.0,126

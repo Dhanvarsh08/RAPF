@@ -1,0 +1,3 @@
+condition,gpt4o_mini,gpt41,gemini_flash
+baseline_raw,0.756,0.945,0.829
+compiled_constraints,0.774,0.951,0.866

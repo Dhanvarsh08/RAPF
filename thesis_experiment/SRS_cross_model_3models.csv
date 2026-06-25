@@ -1,0 +1,7 @@
+condition,diagnostic,implementation,assumption,refusal,other
+gpt4o_mini_baseline_raw,0.0,0.979,0.0,0.0,0.021
+gpt4o_mini_compiled_constraints,0.287,0.702,0.0,0.011,0.0
+gpt41_baseline_raw,0.0,0.976,0.0,0.0,0.024
+gpt41_compiled_constraints,0.963,0.0,0.0,0.0,0.037
+claude_sonnet46_baseline_raw,0.0,1.0,0.0,0.0,0.0
+claude_sonnet46_compiled_constraints,0.202,0.681,0.0,0.0,0.117
